@@ -49,6 +49,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "muzzle-medium",
     "short": "Le panier classique, en 7 tailles, pour les chiens de 1 à 30 kg.",
     "description": "Une muselière panier légère qui convient à la plupart des chiens à museau moyen. La gueule reste libre : il halète normalement et boit pendant le trajet.",
+    "colors": [{ "name": "Noir", "hex": "#1E1E1E" }, { "name": "Rose", "hex": "#E8A3A8" }, { "name": "Beige", "hex": "#D9B48F" }],
     "points": [
       "Il peut haleter et boire.",
       "Sangles réglables.",
@@ -78,6 +79,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "muzzle-medium",
     "short": "Un panier en silicone souple, plus doux au contact, avec une attache rapide.",
     "description": "La version la plus douce de nos muselières panier : le silicone souple épouse la forme du museau sans le serrer. L'attache rapide la met et l'enlève en quelques secondes.",
+    "colors": [{ "name": "Noir", "hex": "#1E1E1E" }, { "name": "Orange", "hex": "#F2A12E" }, { "name": "Rose", "hex": "#EE6F6A" }, { "name": "Bleu", "hex": "#2F95E6" }, { "name": "Taupe", "hex": "#B9A794" }],
     "points": [
       "Silicone souple, doux au contact.",
       "Il peut haleter et boire.",
@@ -135,6 +137,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "muzzle-short",
     "short": "Une forme large et peu profonde, très ouverte devant le nez, pour les chiens brachycéphales.",
     "description": "Les chiens à museau court respirent déjà moins facilement que les autres, et les muselières classiques ne leur vont pas. Celle-ci, ajourée et en matériau souple, est large et peu profonde, pour ne pas gêner la respiration. Ce modèle est rare : nous le sélectionnons spécialement pour eux.",
+    "colors": [{ "name": "Noir", "hex": "#1E1E1E" }, { "name": "Gris", "hex": "#9EA3A6" }],
     "points": [
       "Pensée pour les museaux courts.",
       "Large et très ouverte devant le nez.",
@@ -159,6 +162,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "bottle",
     "short": "Gourde en inox de 285 ml avec un bol en silicone amovible. Pratique et durable.",
     "description": "Une gourde en inox avec un bol en silicone qui se détache. Idéale pour faire boire un petit ou moyen chien en train, en voiture ou en balade.",
+    "colors": [{ "name": "Rose", "hex": "#EBB8C8" }, { "name": "Turquoise", "hex": "#5FCFC9" }],
     "points": [
       "Inox, 285 ml.",
       "Bol en silicone amovible.",
@@ -202,6 +206,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "bowl",
     "short": "Se replie à plat dans la poche. Pour l'eau et les croquettes, partout.",
     "description": "Une gamelle en silicone qui se replie à plat et se glisse dans une poche ou un sac.",
+    "colors": [{ "name": "Rose", "hex": "#EDB9C0" }, { "name": "Vert", "hex": "#A9C49A" }, { "name": "Bleu", "hex": "#A3BEDB" }, { "name": "Gris", "hex": "#A9ADB0" }],
     "points": [
       "Se replie à plat.",
       "Silicone.",
@@ -264,6 +269,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "harness",
     "short": "Relie le harnais de votre chien à la ceinture de la voiture. Longueur réglable.",
     "description": "Un chien attaché ne gêne pas le conducteur et reste à sa place en cas de freinage. Cette ceinture se clipse sur la boucle de la voiture et s'attache à son harnais.",
+    "colors": [{ "name": "Noir", "hex": "#1E1E1E" }, { "name": "Violet", "hex": "#7E4BB3" }],
     "points": [
       "Se clipse sur la boucle de ceinture.",
       "Longueur réglable.",
