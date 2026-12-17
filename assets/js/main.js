@@ -244,7 +244,13 @@
       : "";
     el.innerHTML =
       '<p class="breadcrumb"><a href="boutique.html">Boutique</a> / <a href="boutique.html?cat=' + p.category + '">' + esc(CATEGORIES[p.category] || "") + "</a></p>" +
-      '<div class="product"><div class="product__visual"><div class="visual visual--square">' + illustration(p, 320) + "</div></div>" +
+      '<div class="product"><div class="product__visual"><div class="visual visual--square visual--product" id="main-visual">' + illustration(p, 320) + "</div>" +
+      (p.images && p.images.length > 1
+        ? '<div class="thumbs" role="group" aria-label="Photos du produit">' + p.images.map(function (src, i) {
+            return '<button type="button" class="thumb" data-src="' + esc(src) + '" aria-label="Photo ' + (i + 1) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
+          }).join("") + "</div>"
+        : "") +
+      "</div>" +
       '<div class="product__info"><span class="tag">' + esc(p.tag) + "</span><h1>" + esc(p.name) + '</h1><span class="price">' + euros(p.price) + "</span>" +
       '<p class="muted">' + esc(p.description) + "</p>" +
       '<ul class="checklist">' + p.points.map(function (t) {
@@ -257,6 +263,13 @@
       '<p class="muted" style="font-size:0.95rem">Livraison offerte dès ' + SHIPPING.freeFrom + " €. Échange de taille gratuit et 30 jours pour changer d'avis.</p>" +
       "</div></div>";
 
+    el.querySelectorAll(".thumb").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var img = $("#main-visual img");
+        if (img) img.src = b.getAttribute("data-src");
+        el.querySelectorAll(".thumb").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
     var qty = $("#qty");
     el.querySelectorAll("[data-q]").forEach(function (b) {
       b.addEventListener("click", function () {

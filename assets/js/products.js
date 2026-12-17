@@ -5,8 +5,9 @@
    - category : museliere, accessoire, transport, voiture ou kit
    - museau : court, moyen ou long pour les muselières (null sinon)
    - price : prix en euros TTC
-   - image : chemin d'une photo (ex. "assets/img/produits/museliere-court.jpg").
-     Laisser vide ("") pour afficher l'illustration en attendant vos photos.
+   - image : photo principale (dossier assets/img/produits/).
+     Laisser vide ("") pour afficher l'illustration en attendant une photo.
+   - images : toutes les photos de la fiche produit (galerie), la première en premier
    - sizes : options proposées (tailles, contenances), [] si modèle unique
    - optionLabel : nom de l'option affiché sur la fiche (ex. "Taille") */
 (function (root) {
@@ -18,7 +19,8 @@ root.WOUF_PRODUCTS = [
     "museau": "long",
     "tag": "Lévrier, whippet, galgo",
     "price": 24.9,
-    "image": "",
+    "image": "assets/img/produits/museliere-panier-museau-long-1.jpg",
+    "images": ["assets/img/produits/museliere-panier-museau-long-1.jpg", "assets/img/produits/museliere-panier-museau-long-2.jpg", "assets/img/produits/museliere-panier-museau-long-3.jpg", "assets/img/produits/museliere-panier-museau-long-4.jpg", "assets/img/produits/museliere-panier-museau-long-5.jpg", "assets/img/produits/museliere-panier-museau-long-6.jpg"],
     "illustration": "muzzle-long",
     "short": "Panier allongé pensé pour les museaux fins et longs. Il halète et boit librement.",
     "description": "Les lévriers et les chiens à museau long ont besoin d'une muselière qui suit la ligne de leur tête. Ce panier allongé laisse la gueule s'ouvrir : votre chien halète, boit et peut recevoir une friandise.",
@@ -42,7 +44,8 @@ root.WOUF_PRODUCTS = [
     "museau": "moyen",
     "tag": "Petits et moyens chiens, 1 à 30 kg",
     "price": 24.9,
-    "image": "",
+    "image": "assets/img/produits/museliere-panier-reglable-1.jpg",
+    "images": ["assets/img/produits/museliere-panier-reglable-1.jpg", "assets/img/produits/museliere-panier-reglable-2.jpg", "assets/img/produits/museliere-panier-reglable-3.jpg", "assets/img/produits/museliere-panier-reglable-4.jpg"],
     "illustration": "muzzle-medium",
     "short": "Le panier classique, en 7 tailles, pour les chiens de 1 à 30 kg.",
     "description": "Une muselière panier légère qui convient à la plupart des chiens à museau moyen. La gueule reste libre : il halète normalement et boit pendant le trajet.",
@@ -70,7 +73,8 @@ root.WOUF_PRODUCTS = [
     "museau": "moyen",
     "tag": "Moyens et grands chiens",
     "price": 34.9,
-    "image": "",
+    "image": "assets/img/produits/museliere-silicone-souple-1.jpg",
+    "images": ["assets/img/produits/museliere-silicone-souple-1.jpg", "assets/img/produits/museliere-silicone-souple-2.jpg"],
     "illustration": "muzzle-medium",
     "short": "Un panier en silicone souple, plus doux au contact, avec une attache rapide.",
     "description": "La version la plus douce de nos muselières panier : le silicone souple épouse la forme du museau sans le serrer. L'attache rapide la met et l'enlève en quelques secondes.",
@@ -97,7 +101,8 @@ root.WOUF_PRODUCTS = [
     "museau": "moyen",
     "tag": "Moyens et grands chiens",
     "price": 19.9,
-    "image": "",
+    "image": "assets/img/produits/museliere-panier-reflechissante-1.jpg",
+    "images": ["assets/img/produits/museliere-panier-reflechissante-1.jpg"],
     "illustration": "muzzle-medium",
     "short": "Un panier aéré avec des bandes réfléchissantes, pour être vu le soir et dans les gares.",
     "description": "Une muselière panier respirante, avec des bandes réfléchissantes pour les promenades du soir et les quais mal éclairés. La gueule reste libre pour haleter et boire.",
@@ -125,15 +130,16 @@ root.WOUF_PRODUCTS = [
     "museau": "court",
     "tag": "Bouledogue, carlin, boxer",
     "price": 39.9,
-    "image": "",
+    "image": "assets/img/produits/museliere-museau-court-1.jpg",
+    "images": ["assets/img/produits/museliere-museau-court-1.jpg", "assets/img/produits/museliere-museau-court-2.jpg", "assets/img/produits/museliere-museau-court-3.jpg"],
     "illustration": "muzzle-short",
     "short": "Une forme large et peu profonde, très ouverte devant le nez, pour les chiens brachycéphales.",
-    "description": "Les chiens à museau court respirent déjà moins facilement que les autres, et les muselières classiques ne leur vont pas. Celle-ci, en plastique et maille, est large et peu profonde, pour ne pas gêner la respiration. Ce modèle est rare : nous le sélectionnons spécialement pour eux.",
+    "description": "Les chiens à museau court respirent déjà moins facilement que les autres, et les muselières classiques ne leur vont pas. Celle-ci, ajourée et en matériau souple, est large et peu profonde, pour ne pas gêner la respiration. Ce modèle est rare : nous le sélectionnons spécialement pour eux.",
     "points": [
       "Pensée pour les museaux courts.",
       "Large et très ouverte devant le nez.",
-      "Plastique et maille aérée.",
-      "Tailles M et L."
+      "Design ajouré et respirant, matériau souple.",
+      "Tailles M (tour de tête 33 à 37 cm) et L (38 à 43 cm), en noir ou gris."
     ],
     "sizes": [
       "M",
@@ -148,7 +154,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Petits et moyens chiens",
     "price": 29.9,
-    "image": "",
+    "image": "assets/img/produits/gourde-inox-bol-silicone-1.jpg",
+    "images": ["assets/img/produits/gourde-inox-bol-silicone-1.jpg", "assets/img/produits/gourde-inox-bol-silicone-2.jpg", "assets/img/produits/gourde-inox-bol-silicone-3.jpg", "assets/img/produits/gourde-inox-bol-silicone-4.jpg"],
     "illustration": "bottle",
     "short": "Gourde en inox de 285 ml avec un bol en silicone amovible. Pratique et durable.",
     "description": "Une gourde en inox avec un bol en silicone qui se détache. Idéale pour faire boire un petit ou moyen chien en train, en voiture ou en balade.",
@@ -167,7 +174,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Existe en 500 ml pour les grands chiens",
     "price": 24.9,
-    "image": "",
+    "image": "assets/img/produits/bouteille-voyage-bol-integre-1.jpg",
+    "images": ["assets/img/produits/bouteille-voyage-bol-integre-1.jpg", "assets/img/produits/bouteille-voyage-bol-integre-2.jpg", "assets/img/produits/bouteille-voyage-bol-integre-3.jpg"],
     "illustration": "bottle",
     "short": "Le bol se déplie, l'eau monte. En 300 ml ou 500 ml pour les grands chiens.",
     "description": "Une bouteille avec un bol intégré : vous appuyez, l'eau remplit le bol, il boit. Le format 500 ml est fait pour les grands chiens et les longs trajets.",
@@ -248,7 +256,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Voiture · grands chiens",
     "price": 49.9,
-    "image": "",
+    "image": "assets/img/produits/housse-banquette-hamac-1.jpg",
+    "images": ["assets/img/produits/housse-banquette-hamac-1.jpg", "assets/img/produits/housse-banquette-hamac-2.jpg", "assets/img/produits/housse-banquette-hamac-3.jpg"],
     "illustration": "car-seat",
     "short": "Protège la banquette arrière et empêche votre chien de glisser vers l'avant. Imperméable.",
     "description": "La housse se fixe aux appuie-têtes avant et arrière et forme un hamac : votre chien voyage à plat, il ne glisse pas dans le pied de la banquette, et vos sièges restent propres.",
@@ -267,7 +276,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Voiture · tous les chiens",
     "price": 16.9,
-    "image": "",
+    "image": "assets/img/produits/ceinture-securite-reglable-1.jpg",
+    "images": ["assets/img/produits/ceinture-securite-reglable-1.jpg", "assets/img/produits/ceinture-securite-reglable-2.jpg", "assets/img/produits/ceinture-securite-reglable-3.jpg"],
     "illustration": "harness",
     "short": "Relie le harnais de votre chien à la ceinture de la voiture. Longueur réglable.",
     "description": "Un chien attaché ne gêne pas le conducteur et reste à sa place en cas de freinage. Cette ceinture se clipse sur la boucle de la voiture et s'attache à son harnais.",
@@ -286,7 +296,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Le plus complet",
     "price": 79.9,
-    "image": "",
+    "image": "assets/img/produits/ceinture-securite-reglable-1.jpg",
+    "images": ["assets/img/produits/ceinture-securite-reglable-1.jpg"],
     "illustration": "kit",
     "short": "Muselière panier, gourde inox, gamelle pliable, ceinture de sécurité et distributeur de sacs.",
     "description": "Pour un premier voyage avec votre chien, en train ou en voiture : tout l'essentiel réuni dans un seul kit.",
@@ -315,7 +326,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Grands chiens",
     "price": 99.9,
-    "image": "",
+    "image": "assets/img/produits/housse-banquette-hamac-1.jpg",
+    "images": ["assets/img/produits/housse-banquette-hamac-1.jpg"],
     "illustration": "kit",
     "short": "Muselière en silicone souple, bouteille 500 ml, gamelle, housse de banquette et ceinture de sécurité.",
     "description": "Tout pour voyager avec un grand chien : en train avec sa muselière souple, en voiture avec la housse hamac et la ceinture.",
