@@ -36,7 +36,7 @@ function publicPath(urlPath) {
 async function sendFile(res, file, status = 200) {
   const body = await readFile(file);
   const type = TYPES[path.extname(file).toLowerCase()] || "application/octet-stream";
-  const cache = type.startsWith("text/html") ? "no-cache" : "public, max-age=300";
+  const cache = "no-cache";
   res.writeHead(status, { "Content-Type": type, "Cache-Control": cache });
   res.end(body);
 }
