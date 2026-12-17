@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration — Wouf Voyage</title>
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+<script src="/assets/js/admin.js" defer></script>
+</head>
+<body class="admin">
+<header class="admin__bar"><div class="wrap admin__bar-inner"><a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Wouf Voyage, voir le site" width="141" height="38"></a><span class="admin__label">Administration</span><button class="btn btn--small btn--ghost" type="button" id="logout" hidden>Se déconnecter</button></div></header>
+<main class="wrap admin__main">
+<section id="login-view" class="admin__login" hidden>
+<h1>Connexion</h1>
+<p class="muted">Espace réservé à la gestion de la boutique.</p>
+<form id="login-form" novalidate>
+<div class="field"><label for="email">Adresse email</label><input class="input" id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="code">Code</label><input class="input" id="code" type="password" autocomplete="current-password" required></div>
+<button class="btn" type="submit">Se connecter</button>
+<p class="form-msg form-msg--error" id="login-msg" role="alert"></p>
+</form>
+</section>
+
+<section id="dash-view" hidden>
+<div class="admin__head"><h1>Tableau de bord</h1><p class="muted" id="mode"></p></div>
+<div class="admin__stats" id="stats"></div>
+<div class="admin__tabs" role="tablist">
+<button class="chip" type="button" role="tab" data-tab="orders" aria-selected="true" aria-pressed="true">Commandes</button>
+<button class="chip" type="button" role="tab" data-tab="products" aria-selected="false" aria-pressed="false">Catalogue</button>
+</div>
+<div id="tab-orders"><div id="orders"></div></div>
+<div id="tab-products" hidden><div id="products"></div></div>
+</section>
+</main>
+</body>
+</html>

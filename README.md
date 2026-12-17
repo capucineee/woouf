@@ -69,6 +69,21 @@ Quand la boutique est prête (mentions légales, CGV, stock) : remplacez la clé
 
 Pour tester le parcours sans compte Stripe, mettez `mode: "simulation"` dans `window.WOUF_CHECKOUT` (fin de `assets/js/products.js`) : la page `commande.html` simule alors l'achat.
 
+## Administration (/admin)
+
+Une page réservée à la propriétaire : `/admin` (par exemple `https://woouf-production.up.railway.app/admin`). Elle affiche les commandes Stripe (client, adresse, articles avec tailles et couleurs, total) et le catalogue.
+
+Pour l'activer, ajoutez sur Railway, dans **Variables** :
+
+| Variable | Valeur |
+|---|---|
+| `ADMIN_EMAIL` | votre adresse email |
+| `ADMIN_CODE` | un code d'au moins 8 caractères, que vous seule connaissez |
+| `ADMIN_SECRET` | facultatif : une longue chaîne aléatoire pour signer la session |
+
+Ces valeurs ne sont jamais écrites dans le code. La session dure 8 heures. Après 5 essais ratés, la connexion est bloquée 15 minutes. Changer `ADMIN_CODE` déconnecte toutes les sessions ouvertes.
+La page /admin ne fonctionne qu'avec le serveur Node (Railway), pas sur Netlify.
+
 ## Voir le site en local
 
 Ouvrez un terminal dans ce dossier, lancez `python3 -m http.server`, puis allez sur http://localhost:8000 (le paiement Stripe ne fonctionne pas dans ce mode). Pour tester aussi le paiement : `npm install`, puis `STRIPE_SECRET_KEY=sk_test_… npm start` et ouvrez http://localhost:3000.

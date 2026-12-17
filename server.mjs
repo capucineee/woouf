@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import checkout from "./lib/checkout.mjs";
 import session from "./lib/session.mjs";
+import admin from "./lib/admin.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -44,7 +45,13 @@ async function sendFile(res, file, status = 200) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-    const handler = ROUTES[url.pathname];
+    if (url.pathname === "/admin" || url.pathname === "/admin/") {
+      const body = await readFile(path.join(ROOT, "admin", "index.html"));
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" });
+      res.end(body);
+      return;
+    }
+    const handler = ROUTES[url.pathname] || (url.pathname.startsWith("/api/admin/") ? admin : null);
     if (handler) {
       const chunks = [];
       for await (const c of req) chunks.push(c);
