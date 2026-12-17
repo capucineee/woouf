@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import checkout from "./lib/checkout.mjs";
 import session from "./lib/session.mjs";
 import admin from "./lib/admin.mjs";
+import retractation from "./lib/retractation.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -20,8 +21,10 @@ const TYPES = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
-const ROUTES = { "/api/checkout": checkout, "/api/session": session };
+const ROUTES = { "/api/checkout": checkout, "/api/session": session, "/api/retractation": retractation };
 
 // Seuls les pages à la racine et le dossier assets/ sont publics.
 function publicPath(urlPath) {
@@ -29,7 +32,7 @@ function publicPath(urlPath) {
   if (p === "/") p = "/index.html";
   const rel = path.posix.normalize(p).replace(/^\/+/, "");
   if (rel.includes("..")) return null;
-  const isPage = /^[a-z0-9-]+\.html$/.test(rel);
+  const isPage = /^[a-z0-9-]+\.html$/.test(rel) || rel === "robots.txt" || rel === "sitemap.xml";
   const isAsset = rel.startsWith("assets/");
   return isPage || isAsset ? path.join(ROOT, rel) : null;
 }

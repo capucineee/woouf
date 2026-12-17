@@ -20,7 +20,8 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 | `blog.html` | Le blog : liste des articles |
 | `blog-….html` | Un article du blog (5 articles pour commencer) |
 | `livraison-retours.html` | Livraison, échange de taille, retours |
-| `mentions-legales.html` | Mentions légales et CGV (à compléter) |
+| `mentions-legales.html` | Mentions légales, CGV et données personnelles (remplir les champs entre crochets rouges) |
+| `retractation.html` | « Renoncer au contrat ici » : rétractation en ligne (API `/api/retractation`, visible dans /admin) |
 
 ## Modifier le site
 
@@ -32,7 +33,8 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 ## À faire avant d'ouvrir la boutique
 
 - [ ] Remplir les tableaux de tailles (`guide-des-tailles.html`) avec les mesures réelles des fournisseurs.
-- [ ] Compléter les mentions légales, les CGV, les délais et le transporteur de livraison.
+- [ ] Compléter les champs entre crochets des mentions légales et CGV : identité, SIRET, TVA, adresse Railway, médiateur, frais de retour, délais et transporteur.
+- [ ] Brancher un envoi d'emails (confirmation de commande, accusé de rétractation par email).
 - [ ] Remplacer l'adresse `contact@exemple.fr` dans `assets/js/main.js`.
 - [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
 - [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).

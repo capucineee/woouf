@@ -150,8 +150,8 @@
         '<div class="footer__col footer__col--brand"><img src="assets/img/logo.svg" alt="Wouf Voyage" width="140" height="38" style="filter: brightness(0) invert(0.95)"><p>Des accessoires de voyage pensés pour le bien-être de votre chien.</p></div>' +
         '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=accessoire">Boire et manger</a><a href="boutique.html?cat=voiture">Voiture</a><a href="boutique.html?cat=kit">Kits</a></div>' +
         '<div class="footer__col"><strong>Aide</strong><a href="guide-des-tailles.html">Guide des tailles</a><a href="livraison-retours.html">Livraison et retours</a><a href="guides.html">Guides de voyage</a><a href="blog.html">Blog</a><a href="mailto:contact@exemple.fr">Contact</a></div>' +
-        '<div class="footer__col"><strong>La marque</strong><a href="engagements.html">Nos engagements</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">CGV</a></div>' +
-        '</div><div class="wrap footer__legal">© ' + new Date().getFullYear() + " Wouf Voyage</div></footer>";
+        '<div class="footer__col"><strong>La marque</strong><a href="engagements.html">Nos engagements</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">CGV</a><a href="mentions-legales.html#donnees">Données personnelles</a><a href="retractation.html">Renoncer au contrat ici</a></div>' +
+        '</div><div class="wrap footer__legal"><span>© ' + new Date().getFullYear() + ' Wouf Voyage</span><span>Site réalisé par Velyria</span></div></footer>';
     }
     updateCount();
   }
@@ -400,9 +400,9 @@
       '<div class="row"><span>Livraison</span><span>' + (shipping ? euros(shipping) : "Offerte") + "</span></div>" +
       '<div class="row row--total"><span>Total TTC</span><span>' + euros(subtotal + shipping) + "</span></div>" +
       (CHECKOUT.mode === "stripe"
-        ? '<button class="btn" type="button" id="checkout-btn">Payer en toute sécurité</button><p class="form-msg" id="checkout-msg" role="status"></p>'
+        ? '<button class="btn" type="button" id="checkout-btn">Commander avec obligation de paiement</button><p class="form-msg" id="checkout-msg" role="status"></p>'
         : '<a class="btn" href="commande.html">Commander</a>') +
-      '<p class="muted" style="font-size:0.85rem">Échange de taille gratuit · 30 jours pour changer d\'avis</p>' +
+      '<p class="muted" style="font-size:0.85rem">En commandant, vous acceptez nos <a href="mentions-legales.html#cgv">conditions générales de vente</a>. Paiement sécurisé par Stripe. Échange de taille gratuit · 30 jours pour changer d\'avis.</p>' +
       "</aside></div>";
 
     el.querySelectorAll("[data-q]").forEach(function (b) {
@@ -453,7 +453,7 @@
       })
       .catch(function (err) {
         btn.disabled = false;
-        btn.textContent = "Payer en toute sécurité";
+        btn.textContent = "Commander avec obligation de paiement";
         msg.classList.add("form-msg--error");
         msg.textContent = err && err.message && err.message.indexOf("fetch") === -1 ? err.message : "Le paiement est indisponible pour le moment.";
       });
@@ -583,6 +583,48 @@
     });
   }
 
+  /* ---------- Rétractation en ligne ---------- */
+  function bindRetractation() {
+    var form = $("#retract-form");
+    if (!form) return;
+    var confirmBox = $("#retract-confirm"), done = $("#retract-done"), msg = form.querySelector(".form-msg"), msg2 = $("#retract-msg");
+    var data = null;
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var order = $("#r-commande").value.trim().toUpperCase().replace(/^WV-?/, "");
+      if (!form.checkValidity() || !/^[A-Z0-9]{8}$/.test(order)) {
+        msg.textContent = !/^[A-Z0-9]{8}$/.test(order) && $("#r-commande").value ? "Le numéro de commande ressemble à WV-1A2B3C4D (8 caractères après WV-)." : "Merci de compléter les champs obligatoires.";
+        msg.classList.add("form-msg--error");
+        return;
+      }
+      msg.textContent = "";
+      data = { name: $("#r-nom").value.trim(), email: $("#r-email").value.trim(), order: "WV-" + order, items: $("#r-articles").value.trim() };
+      $("#retract-recap").innerHTML = "<p>Je vous notifie par la présente ma rétractation du contrat portant sur la vente des biens suivants :</p>" +
+        "<p><strong>Commande :</strong> " + esc(data.order) + "<br><strong>Articles :</strong> " + esc(data.items || "toute la commande") +
+        "<br><strong>Nom :</strong> " + esc(data.name) + "<br><strong>Email :</strong> " + esc(data.email) + "</p>";
+      form.hidden = true; confirmBox.hidden = false; $("#retract-ok").focus();
+    });
+    $("#retract-back").addEventListener("click", function () { confirmBox.hidden = true; form.hidden = false; });
+    $("#retract-ok").addEventListener("click", function () {
+      var btn = this; btn.disabled = true; msg2.textContent = "Envoi en cours…"; msg2.classList.remove("form-msg--error");
+      fetch("/api/retractation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: data.name, email: data.email, order: data.order, items: data.items, confirm: true }) })
+        .then(function (r) { return r.json().catch(function () { return { error: "Le service est momentanément indisponible." }; }); })
+        .then(function (d) {
+          btn.disabled = false;
+          if (!d.ok) { msg2.textContent = d.error || "Votre demande n'a pas pu être enregistrée."; msg2.classList.add("form-msg--error"); return; }
+          var when = new Date(d.receivedAt).toLocaleString("fr-FR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+          confirmBox.hidden = true; done.hidden = false;
+          done.innerHTML = "<h2>Accusé de réception</h2><div class=\"legal__box\"><p>Nous avons bien reçu votre rétractation" + (d.already ? " (déjà enregistrée)" : "") + ".</p>" +
+            "<p><strong>Commande :</strong> " + esc(d.number) + "<br><strong>Articles :</strong> " + esc(d.items) + "<br><strong>Reçue le :</strong> " + esc(when) + "</p>" +
+            "<p>Renvoyez les produits dans les 14 jours. Nous vous indiquons l'adresse de retour par email et vous remboursons sous 14 jours.</p></div>" +
+            "<div class=\"actions\"><button class=\"btn btn--ghost\" type=\"button\" onclick=\"window.print()\">Imprimer ou enregistrer en PDF</button></div>";
+          done.focus();
+        })
+        .catch(function () { btn.disabled = false; msg2.textContent = "Connexion impossible. Réessayez ou écrivez-nous."; msg2.classList.add("form-msg--error"); });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     renderLayout();
     renderFeatured();
@@ -592,5 +634,6 @@
     renderCheckout();
     renderConfirmation();
     bindNewsletter();
+    bindRetractation();
   });
 })();

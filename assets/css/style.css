@@ -200,7 +200,7 @@ tr:last-child td { border-bottom: 0; }
 .footer__col strong { color: var(--creme); font-weight: 600; }
 .footer a { color: #C8D2CB; text-decoration: none; }
 .footer a:hover { color: var(--creme); text-decoration: underline; }
-.footer__legal { padding-bottom: 28px; font-size: 0.82rem; color: #A9B6AE; }
+.footer__legal { padding-bottom: 28px; font-size: 0.82rem; color: #A9B6AE; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 
 /* Toast d'ajout au panier */
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--encre); color: #fff; padding: 14px 22px; border-radius: 999px; font-size: 0.95rem; z-index: 50; display: flex; gap: 14px; align-items: center; }
@@ -321,3 +321,12 @@ h3 { font-size: 1.4rem; }
 .input, select.input, .fieldset .input, .newsletter .input { border-radius: 2px; }
 .panel h3, .notice strong { font-family: var(--serif); font-weight: 400; }
 .topbar { letter-spacing: 0.04em; }
+
+/* Pages légales et rétractation */
+.legal__toc { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .95rem; padding: 14px 0; border-top: 1px solid var(--ligne, #DCE3DE); border-bottom: 1px solid var(--ligne, #DCE3DE); }
+.legal__box { border: 1px solid var(--vert-foret); border-radius: 2px; padding: 18px 22px; font-size: .95rem; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+.retract { max-width: 760px; display: flex; flex-direction: column; gap: 24px; }
+.retract__step { display: flex; flex-direction: column; gap: 16px; }
+.retract__step .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.retract__note { font-size: .92rem; }
+[hidden] { display: none !important; }

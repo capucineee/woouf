@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /panier.html
+Disallow: /commande.html
+Disallow: /confirmation.html
+
+Sitemap: https://woouf-production.up.railway.app/sitemap.xml

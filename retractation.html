@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renoncer au contrat — Wouf Voyage</title>
+<meta name="description" content="Exercer votre droit de rétractation en ligne.">
+<meta name="theme-color" content="#1F3329">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=202612171430">
+<script src="assets/js/products.js?v=202612171430" defer></script>
+<script src="assets/js/main.js?v=202612171430" defer></script>
+</head>
+<body data-page="">
+<a class="visually-hidden" href="#contenu">Aller au contenu</a>
+<div id="site-header"></div>
+<main id="contenu">
+<section class="wrap section">
+<div class="section-head"><span class="eyebrow">Droit de rétractation</span><h1>Renoncer au contrat ici</h1>
+<p class="lead">Vous avez changé d'avis ? Vous pouvez vous rétracter dans les 30 jours suivant la réception de votre commande, sans avoir à vous justifier.</p></div>
+<div class="retract" id="retractation">
+<form class="checkout__form" id="retract-form" novalidate>
+<fieldset class="fieldset"><legend>1. Votre déclaration</legend>
+<div class="field field--full"><label for="r-nom">Nom et prénom</label><input class="input" id="r-nom" name="r-nom" type="text" autocomplete="name" required></div>
+<div class="field field--full"><label for="r-email">Email utilisé pour la commande</label><input class="input" id="r-email" name="r-email" type="email" autocomplete="email" required></div>
+<div class="field field--full"><label for="r-commande">Numéro de commande (WV-…)</label><input class="input" id="r-commande" name="r-commande" type="text" autocomplete="off" required></div>
+<div class="field field--full"><label for="r-articles">Articles concernés (facultatif)</label><input class="input" id="r-articles" name="r-articles" type="text" placeholder="Laissez vide pour toute la commande"></div>
+</fieldset>
+<button class="btn" type="submit">Continuer</button>
+<p class="form-msg" role="status"></p>
+</form>
+<div class="retract__step" id="retract-confirm" hidden>
+<h2>2. Confirmez votre rétractation</h2>
+<div class="legal__box" id="retract-recap"></div>
+<div class="actions"><button class="btn" type="button" id="retract-ok">Confirmer la rétractation</button><button class="btn btn--ghost" type="button" id="retract-back">Modifier</button></div>
+<p class="form-msg" role="status" id="retract-msg"></p>
+</div>
+<div class="retract__step" id="retract-done" hidden tabindex="-1"></div>
+<p class="muted retract__note">Vous pouvez aussi nous écrire à <span class="todo">[adresse email]</span> ou utiliser le formulaire type de nos <a href="mentions-legales.html#retractation">CGV</a>. Après votre déclaration, renvoyez les produits dans les 14 jours. Nous vous remboursons sous 14 jours, frais de livraison initiaux compris.</p>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

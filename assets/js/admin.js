@@ -55,7 +55,8 @@
       $("#orders").innerHTML = '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Commande</th><th>Client</th><th>Livraison</th><th>Articles</th><th class="num">Total</th></tr></thead><tbody>' +
         list.map(function (o) {
           return "<tr><td><strong>" + esc(o.number) + "</strong><br><span class=\"muted\">" + esc(date(o.created)) + "</span><br>" +
-            (o.test ? '<span class="pill pill--test">Test</span> ' : "") + (o.paid ? '<span class="pill">Payée</span>' : '<span class="pill pill--test">Non payée</span>') + "</td>" +
+            (o.test ? '<span class="pill pill--test">Test</span> ' : "") + (o.paid ? '<span class="pill">Payée</span>' : '<span class="pill pill--test">Non payée</span>') +
+            (o.retractation ? '<br><span class="pill pill--retract">Rétractation le ' + esc(date(new Date(o.retractation.at).getTime())) + "</span>" + (o.retractation.items ? '<br><span class="muted">' + esc(o.retractation.items) + "</span>" : "") : "") + "</td>" +
             "<td>" + esc(o.name) + "<br><a href=\"mailto:" + esc(o.email) + "\">" + esc(o.email) + "</a>" + (o.phone ? "<br>" + esc(o.phone) : "") + "</td>" +
             "<td>" + esc(o.address) + "</td>" +
             '<td><ul class="admin-items">' + o.items.map(function (i) {

@@ -30,3 +30,4 @@
 [hidden] { display: none !important; }
 .admin__login .input { flex: none; width: 100%; min-height: 48px; }
 .admin__h2 { font-size: 1.6rem; margin: 8px 0 14px; } .admin__h2 + .admin-table-wrap { margin-bottom: 36px; }
+.pill--retract { background: #F6E1DB; color: #7A2E1C; margin-top: 4px; }
