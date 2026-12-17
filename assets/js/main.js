@@ -151,7 +151,7 @@
         '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=accessoire">Boire et manger</a><a href="boutique.html?cat=voiture">Voiture</a><a href="boutique.html?cat=kit">Kits</a></div>' +
         '<div class="footer__col"><strong>Aide</strong><a href="guide-des-tailles.html">Guide des tailles</a><a href="livraison-retours.html">Livraison et retours</a><a href="guides.html">Guides de voyage</a><a href="blog.html">Blog</a><a href="mailto:contact@exemple.fr">Contact</a></div>' +
         '<div class="footer__col"><strong>La marque</strong><a href="engagements.html">Nos engagements</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">CGV</a><a href="mentions-legales.html#donnees">Données personnelles</a><a href="retractation.html">Renoncer au contrat ici</a></div>' +
-        '</div><div class="wrap footer__legal"><span>© ' + new Date().getFullYear() + ' Wouf Voyage</span><span>Site réalisé par Velyria</span></div></footer>';
+        '</div><div class="wrap footer__legal"><span>© ' + new Date().getFullYear() + ' Wouf Voyage</span><a class="footer__credit" href="https://veyliria.com/studio/" target="_blank" rel="noopener">Site réalisé par <img src="assets/img/veyliria.svg" alt="" width="20" height="20"><strong>Veyliria</strong></a></div></footer>';
     }
     updateCount();
   }

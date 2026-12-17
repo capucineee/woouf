@@ -330,3 +330,7 @@ h3 { font-size: 1.4rem; }
 .retract__step .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .retract__note { font-size: .92rem; }
 [hidden] { display: none !important; }
+.footer__credit { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.footer__credit img { background: #F4F1EA; border-radius: 4px; padding: 2px; width: 22px; height: 22px; }
+.footer__credit strong { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #E8EEEA; }
+.footer__credit:hover strong { text-decoration: underline; }
