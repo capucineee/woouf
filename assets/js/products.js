@@ -24,6 +24,7 @@ root.WOUF_PRODUCTS = [
     "illustration": "muzzle-long",
     "short": "Panier allongé pensé pour les museaux fins et longs. Il halète et boit librement.",
     "description": "Les lévriers et les chiens à museau long ont besoin d'une muselière qui suit la ligne de leur tête. Ce panier allongé laisse la gueule s'ouvrir : votre chien halète, boit et peut recevoir une friandise.",
+    "colors": [{ "name": "Noir", "hex": "#1E1E1E" }, { "name": "Blanc", "hex": "#F7F7F2" }, { "name": "Vert d'eau", "hex": "#B9DEC4" }, { "name": "Rose", "hex": "#E0329A" }, { "name": "Rouge", "hex": "#D9312B" }, { "name": "Jaune", "hex": "#F5C02A" }, { "name": "Bleu", "hex": "#3A86E0" }],
     "points": [
       "Forme allongée, adaptée aux museaux longs.",
       "Il peut haleter et boire.",
