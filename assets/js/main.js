@@ -128,7 +128,6 @@
     var header = $("#site-header");
     if (header) {
       header.outerHTML =
-        '<div class="topbar">Livraison offerte dès ' + SHIPPING.freeFrom + " € · Échange de taille gratuit · Retours 30 jours</div>" +
         '<header class="header"><div class="wrap header__inner">' +
         '<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="Wouf Voyage, accueil" width="141" height="38"><span aria-hidden="true">VOYAGE</span></a>' +
         '<div class="header__actions">' + cartLink("cart-link--mobile") +
@@ -186,7 +185,17 @@
     var el = $("#featured");
     if (!el) return;
     var ids = (el.getAttribute("data-ids") || "").split(",");
-    el.innerHTML = ids.map(findProduct).filter(Boolean).map(productCard).join("");
+    var list = ids.map(findProduct).filter(Boolean);
+    if (el.getAttribute("data-list")) {
+      el.innerHTML = list.map(function (p) {
+        var bits = [p.tag];
+        if (p.colors && p.colors.length > 1) bits.push(p.colors.length + " couleurs");
+        if (p.sizes && p.sizes.length) bits.push(p.sizes.length > 3 ? p.sizes.length + " tailles" : p.sizes.join(", "));
+        return '<a class="selection__row" href="produit.html?id=' + encodeURIComponent(p.id) + '"><span class="selection__name">' + esc(p.name) + '</span><span class="selection__meta">' + esc(bits.join(" · ")) + '</span><span class="selection__price">' + euros(p.price) + "</span></a>";
+      }).join("");
+      return;
+    }
+    el.innerHTML = list.map(productCard).join("");
     bindAddButtons(el);
   }
 
