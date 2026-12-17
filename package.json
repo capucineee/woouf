@@ -3,9 +3,13 @@
   "private": true,
   "description": "Site Wouf Voyage : boutique d'accessoires de voyage pour chiens",
   "scripts": {
-    "dev": "netlify dev"
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
   },
   "dependencies": {
     "stripe": "^23.3.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

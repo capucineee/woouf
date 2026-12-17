@@ -2,7 +2,7 @@
 
 Site vitrine et boutique de **Wouf Voyage** : des accessoires de voyage pour chiens (muselières panier adaptées à chaque forme de museau, sacs de transport, gourdes, kits), autour d'un message : le respect de l'animal et son bien-être.
 
-Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est publié gratuitement avec GitHub Pages.
+Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** grâce à un petit serveur Node (`server.mjs`) qui sert les pages et le paiement Stripe. Il fonctionne aussi sur Netlify.
 
 ## Pages
 
@@ -41,11 +41,17 @@ Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est pub
 
 Le panier envoie le visiteur vers **Stripe Checkout**, la page de paiement sécurisée de Stripe. Les prix sont recalculés côté serveur à partir de `assets/js/products.js`, donc personne ne peut les modifier depuis son navigateur.
 
-Comme GitHub Pages n'héberge que des pages statiques, le site est prévu pour **Netlify** (gratuit), qui exécute les deux petites fonctions de paiement :
-- `netlify/functions/checkout.mjs` crée la session de paiement (`/api/checkout`) ;
-- `netlify/functions/session.mjs` affiche le récapitulatif sur la page de confirmation (`/api/session`).
+Deux petites routes gèrent le paiement (code dans `lib/`) :
+- `/api/checkout` crée la session de paiement ;
+- `/api/session` affiche le récapitulatif sur la page de confirmation.
 
-### Mise en place (environ 10 minutes)
+### Sur Railway
+
+1. Dans le service Railway relié à ce dépôt, Railway lance `npm start` (le fichier `server.mjs`) à chaque mise à jour de la branche `main`.
+2. Dans l'onglet **Variables**, ajoutez `STRIPE_SECRET_KEY` avec votre clé de test `sk_test_…`.
+3. Dans **Settings › Networking**, générez un domaine public si ce n'est pas déjà fait.
+
+### Sur Netlify (alternative)
 
 1. **Stripe** : créez un compte sur stripe.com et restez en **mode test**. Dans Développeurs › Clés API, copiez la **clé secrète de test** (elle commence par `sk_test_`).
 2. **Netlify** : créez un compte sur netlify.com, puis « Add new site » › « Import an existing project » › GitHub › choisissez ce dépôt. Laissez les réglages par défaut (ils sont dans `netlify.toml`).
@@ -64,4 +70,4 @@ Pour tester le parcours sans compte Stripe, mettez `mode: "simulation"` dans `wi
 
 ## Voir le site en local
 
-Ouvrez un terminal dans ce dossier, lancez `python3 -m http.server`, puis allez sur http://localhost:8000 (le paiement Stripe ne fonctionne pas dans ce mode). Pour tester aussi le paiement : `npm install`, puis `npx netlify dev` avec un fichier `.env` contenant `STRIPE_SECRET_KEY=sk_test_…`.
+Ouvrez un terminal dans ce dossier, lancez `python3 -m http.server`, puis allez sur http://localhost:8000 (le paiement Stripe ne fonctionne pas dans ce mode). Pour tester aussi le paiement : `npm install`, puis `STRIPE_SECRET_KEY=sk_test_… npm start` et ouvrez http://localhost:3000.
