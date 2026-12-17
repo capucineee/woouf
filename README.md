@@ -33,18 +33,35 @@ Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est pub
 - [ ] Compléter les mentions légales, les CGV, les délais et le transporteur de livraison.
 - [ ] Remplacer l'adresse `contact@exemple.fr` dans `assets/js/main.js`.
 - [ ] Ajouter les photos des produits.
-- [ ] Passer le paiement du mode test au mode réel (voir ci-dessous).
+- [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
 - [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).
 - [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.
 
-## Paiement
+## Paiement avec Stripe (mode test)
 
-Le site est en **mode test** (`window.WOUF_CHECKOUT = { mode: "test" }` dans `assets/js/products.js`) : la page `commande.html` simule tout le parcours d'achat (coordonnées, paiement réussi ou refusé, confirmation) sans aucun paiement réel ni envoi de données. Un bandeau « Mode test » l'indique clairement aux visiteurs.
+Le panier envoie le visiteur vers **Stripe Checkout**, la page de paiement sécurisée de Stripe. Les prix sont recalculés côté serveur à partir de `assets/js/products.js`, donc personne ne peut les modifier depuis son navigateur.
 
-Pour encaisser de vrais paiements, deux options :
-- **Shopify** (le plus simple pour démarrer) : reprendre ce design dans un thème Shopify, qui gère paiement, stocks, commandes et emails.
-- **Stripe Checkout** : nécessite une petite fonction serveur (Netlify, Vercel ou Cloudflare) qui crée la session de paiement, car GitHub Pages ne peut héberger que des pages statiques. Stripe propose aussi un mode test avec la carte 4242 4242 4242 4242.
+Comme GitHub Pages n'héberge que des pages statiques, le site est prévu pour **Netlify** (gratuit), qui exécute les deux petites fonctions de paiement :
+- `netlify/functions/checkout.mjs` crée la session de paiement (`/api/checkout`) ;
+- `netlify/functions/session.mjs` affiche le récapitulatif sur la page de confirmation (`/api/session`).
+
+### Mise en place (environ 10 minutes)
+
+1. **Stripe** : créez un compte sur stripe.com et restez en **mode test**. Dans Développeurs › Clés API, copiez la **clé secrète de test** (elle commence par `sk_test_`).
+2. **Netlify** : créez un compte sur netlify.com, puis « Add new site » › « Import an existing project » › GitHub › choisissez ce dépôt. Laissez les réglages par défaut (ils sont dans `netlify.toml`).
+3. Dans Netlify › Site configuration › Environment variables, ajoutez `STRIPE_SECRET_KEY` avec votre clé `sk_test_…`, puis relancez un déploiement.
+4. Testez un achat avec la carte **4242 4242 4242 4242**, une date future et n'importe quel code à 3 chiffres. La commande apparaît dans le tableau de bord Stripe (mode test).
+
+Ne mettez jamais la clé secrète dans le code ni dans le dépôt : uniquement dans les variables d'environnement de Netlify.
+
+### Passer en paiement réel
+
+Quand la boutique est prête (mentions légales, CGV, stock) : remplacez la clé par la clé réelle `sk_live_…` et ajoutez la variable `STRIPE_ALLOW_LIVE` = `true`. Sans cette variable, seules les clés de test sont acceptées, par sécurité.
+
+### Sans Stripe
+
+Pour tester le parcours sans compte Stripe, mettez `mode: "simulation"` dans `window.WOUF_CHECKOUT` (fin de `assets/js/products.js`) : la page `commande.html` simule alors l'achat.
 
 ## Voir le site en local
 
-Ouvrez un terminal dans ce dossier, lancez `python3 -m http.server`, puis allez sur http://localhost:8000.
+Ouvrez un terminal dans ce dossier, lancez `python3 -m http.server`, puis allez sur http://localhost:8000 (le paiement Stripe ne fonctionne pas dans ce mode). Pour tester aussi le paiement : `npm install`, puis `npx netlify dev` avec un fichier `.env` contenant `STRIPE_SECRET_KEY=sk_test_…`.

@@ -1,0 +1,11 @@
+{
+  "name": "wouf-voyage",
+  "private": true,
+  "description": "Site Wouf Voyage : boutique d'accessoires de voyage pour chiens",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "stripe": "^23.3.0"
+  }
+}

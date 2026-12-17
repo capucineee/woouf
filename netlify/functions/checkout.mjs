@@ -1,0 +1,86 @@
+// Crée une session de paiement Stripe Checkout à partir du panier.
+// Les prix viennent du catalogue côté serveur : le visiteur ne peut pas les modifier.
+import Stripe from "stripe";
+import catalog from "../../assets/js/products.js";
+
+const MAX_QTY = 20;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+export default async (req) => {
+  if (req.method !== "POST") return json({ error: "Méthode non autorisée." }, 405);
+
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) return json({ error: "Le paiement n'est pas encore configuré (clé Stripe manquante)." }, 500);
+  // Sécurité : tant que STRIPE_ALLOW_LIVE n'est pas à "true", seules les clés de test sont acceptées.
+  if (!key.startsWith("sk_test_") && process.env.STRIPE_ALLOW_LIVE !== "true") {
+    return json({ error: "Seules les clés Stripe de test sont acceptées pour l'instant." }, 500);
+  }
+
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "Panier illisible." }, 400);
+  }
+  const items = Array.isArray(body && body.items) ? body.items.slice(0, 50) : [];
+  if (!items.length) return json({ error: "Votre panier est vide." }, 400);
+
+  const lineItems = [];
+  let subtotalCents = 0;
+  for (const item of items) {
+    const product = catalog.products.find((p) => p.id === item.id);
+    const qty = Number.parseInt(item.qty, 10);
+    const size = typeof item.size === "string" ? item.size : "";
+    if (!product) return json({ error: "Un produit du panier n'existe plus." }, 400);
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return json({ error: "Quantité invalide." }, 400);
+    if (product.sizes.length ? !product.sizes.includes(size) : size) {
+      return json({ error: `Option invalide pour ${product.name}.` }, 400);
+    }
+    const unitAmount = Math.round(product.price * 100);
+    subtotalCents += unitAmount * qty;
+    lineItems.push({
+      quantity: qty,
+      price_data: {
+        currency: "eur",
+        unit_amount: unitAmount,
+        product_data: { name: size ? `${product.name} (${size})` : product.name },
+      },
+    });
+  }
+
+  const freeShipping = subtotalCents >= Math.round(catalog.shipping.freeFrom * 100);
+  const origin = process.env.URL || new URL(req.url).origin;
+  const stripe = new Stripe(key);
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      locale: "fr",
+      line_items: lineItems,
+      shipping_address_collection: { allowed_countries: ["FR", "BE", "LU", "MC"] },
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: "fixed_amount",
+            display_name: freeShipping ? "Livraison offerte" : "Livraison standard",
+            fixed_amount: { amount: freeShipping ? 0 : Math.round(catalog.shipping.price * 100), currency: "eur" },
+          },
+        },
+      ],
+      success_url: `${origin}/confirmation.html?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/panier.html`,
+    });
+    return json({ url: session.url });
+  } catch (err) {
+    console.error("Stripe checkout error:", err && err.message);
+    return json({ error: "Le paiement n'a pas pu démarrer. Réessayez dans un instant." }, 502);
+  }
+};
+
+export const config = { path: "/api/checkout" };

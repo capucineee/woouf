@@ -5,7 +5,8 @@
    - image : chemin d'une photo (ex. "assets/img/produits/museliere-court.jpg").
      Laisser vide ("") pour afficher l'illustration en attendant la photo.
    - sizes : tailles proposées (laisser [] si taille unique) */
-window.WOUF_PRODUCTS = [
+(function (root) {
+root.WOUF_PRODUCTS = [
   {
     id: "museliere-museau-court",
     name: "Muselière panier — museau court",
@@ -150,7 +151,7 @@ window.WOUF_PRODUCTS = [
   }
 ];
 
-window.WOUF_CATEGORIES = {
+root.WOUF_CATEGORIES = {
   museliere: "Muselières",
   transport: "Transport",
   accessoire: "Accessoires",
@@ -158,9 +159,15 @@ window.WOUF_CATEGORIES = {
 };
 
 /* Livraison : modifier ces deux valeurs selon vos tarifs réels. */
-window.WOUF_SHIPPING = { freeFrom: 49, price: 4.9 };
+root.WOUF_SHIPPING = { freeFrom: 49, price: 4.9 };
 
 /* Paiement.
-   mode "test" : commande simulée, aucun paiement réel (pour tester le parcours d'achat).
-   Pour encaisser pour de vrai, voir la section « Paiement » du README. */
-window.WOUF_CHECKOUT = { mode: "test" };
+   mode "stripe" : paiement via Stripe Checkout (clé de test ou réelle, voir le README).
+   mode "simulation" : commande simulée sur commande.html, sans Stripe ni paiement. */
+root.WOUF_CHECKOUT = { mode: "stripe", endpoint: "/api/checkout" };
+
+/* Permet aussi aux fonctions serveur (paiement) de lire ce catalogue. */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { products: root.WOUF_PRODUCTS, shipping: root.WOUF_SHIPPING };
+}
+})(typeof window !== "undefined" ? window : globalThis);

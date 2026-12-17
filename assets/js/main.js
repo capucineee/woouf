@@ -5,6 +5,7 @@
   var PRODUCTS = window.WOUF_PRODUCTS || [];
   var CATEGORIES = window.WOUF_CATEGORIES || {};
   var SHIPPING = window.WOUF_SHIPPING || { freeFrom: 49, price: 4.9 };
+  var CHECKOUT = window.WOUF_CHECKOUT || { mode: "simulation" };
   var CART_KEY = "wouf-cart";
 
   /* ---------- Outils ---------- */
@@ -284,7 +285,9 @@
       '<div class="row"><span>Sous-total</span><span>' + euros(subtotal) + "</span></div>" +
       '<div class="row"><span>Livraison</span><span>' + (shipping ? euros(shipping) : "Offerte") + "</span></div>" +
       '<div class="row row--total"><span>Total TTC</span><span>' + euros(subtotal + shipping) + "</span></div>" +
-      '<a class="btn" href="commande.html">Commander</a>' +
+      (CHECKOUT.mode === "stripe"
+        ? '<button class="btn" type="button" id="checkout-btn">Payer en toute sécurité</button><p class="form-msg" id="checkout-msg" role="status"></p>'
+        : '<a class="btn" href="commande.html">Commander</a>') +
       '<p class="muted" style="font-size:0.85rem">Échange de taille gratuit · 30 jours pour changer d\'avis</p>' +
       "</aside></div>";
 
@@ -300,6 +303,8 @@
     renderConfirmation();
       });
     });
+    var payBtn = $("#checkout-btn");
+    if (payBtn) payBtn.addEventListener("click", function () { startStripeCheckout(payBtn); });
     el.querySelectorAll("[data-remove]").forEach(function (b) {
       b.addEventListener("click", function () {
         var all = getCart().filter(function (l) { return findProduct(l.id); });
@@ -312,6 +317,33 @@
     });
   }
 
+
+  /* ---------- Paiement Stripe Checkout ---------- */
+  function startStripeCheckout(btn) {
+    var msg = $("#checkout-msg");
+    var items = getCart().filter(function (l) { return findProduct(l.id); });
+    btn.disabled = true;
+    btn.textContent = "Redirection vers le paiement…";
+    msg.classList.remove("form-msg--error");
+    msg.textContent = "";
+    fetch(CHECKOUT.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: items })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          if (!r.ok || !data.url) throw new Error(data.error || "Le paiement est indisponible sur cette version du site.");
+          location.href = data.url;
+        });
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = "Payer en toute sécurité";
+        msg.classList.add("form-msg--error");
+        msg.textContent = err && err.message && err.message.indexOf("fetch") === -1 ? err.message : "Le paiement est indisponible pour le moment.";
+      });
+  }
 
   /* ---------- Totaux ---------- */
   function totals(cart) {
@@ -380,6 +412,27 @@
   function renderConfirmation() {
     var el = $("#confirmation");
     if (!el) return;
+    var sessionId = new URLSearchParams(location.search).get("session_id");
+    if (sessionId) {
+      el.innerHTML = '<p class="lead">Confirmation de votre paiement…</p>';
+      fetch("/api/session?id=" + encodeURIComponent(sessionId))
+        .then(function (r) { return r.json(); })
+        .then(function (o) {
+          if (!o || o.error) throw new Error();
+          saveCart([]);
+          el.innerHTML =
+            '<div class="stack" style="max-width:720px">' +
+            '<span class="eyebrow">Commande ' + esc(o.number) + "</span>" +
+            "<h1>Merci" + (o.firstName ? " " + esc(o.firstName) : "") + ", votre commande est confirmée.</h1>" +
+            '<p class="lead">Montant payé : ' + euros(o.amountTotal) + (o.email ? ". Le reçu a été envoyé à " + esc(o.email) : "") + ".</p>" +
+            (o.test ? '<p class="test-banner">Paiement de test Stripe : aucun argent réel n\'a été débité.</p>' : "") +
+            '<div class="actions"><a class="btn" href="boutique.html">Continuer mes achats</a><a class="btn btn--ghost" href="guides.html">Préparer le voyage</a></div></div>';
+        })
+        .catch(function () {
+          el.innerHTML = '<div class="stack" style="align-items:flex-start"><h1>Merci pour votre commande</h1><p class="lead">Nous n\'avons pas pu afficher le détail, mais votre reçu vous sera envoyé par email.</p><a class="btn" href="boutique.html">Retour à la boutique</a></div>';
+        });
+      return;
+    }
     var order = null;
     try { order = JSON.parse(localStorage.getItem(ORDER_KEY)); } catch (e) { order = null; }
     if (!order) {
