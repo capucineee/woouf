@@ -35,7 +35,7 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 - [ ] Remplir les tableaux de tailles (`guide-des-tailles.html`) avec les mesures réelles des fournisseurs.
 - [ ] Compléter les champs entre crochets des mentions légales et CGV : identité, SIRET, TVA, adresse Railway, médiateur, frais de retour, délais et transporteur.
 - [ ] Brancher un envoi d'emails (confirmation de commande, accusé de rétractation par email).
-- [ ] Remplacer l'adresse `contact@exemple.fr` dans `assets/js/main.js`.
+- [ ] Remplacer l'adresse `contact@veyliria.com` dans `assets/js/main.js`.
 - [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
 - [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).
 - [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.
