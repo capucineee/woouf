@@ -37,6 +37,7 @@
       if (!d.configured) {
         $("#mode").textContent = "Paiement Stripe non configuré";
         $("#stats").innerHTML = "";
+        $("#sales").innerHTML = '<div class="admin-empty">Les ventes apparaîtront ici une fois Stripe configuré.</div>';
         $("#orders").innerHTML = '<div class="admin-empty">Ajoutez la variable STRIPE_SECRET_KEY sur Railway pour voir les commandes ici.</div>';
         return;
       }
@@ -49,6 +50,7 @@
         '<div class="stat"><span>Commandes payées</span><strong>' + paid.length + "</strong></div>" +
         '<div class="stat"><span>Chiffre d\'affaires</span><strong>' + euros(ca) + "</strong></div>" +
         '<div class="stat"><span>Panier moyen</span><strong>' + euros(paid.length ? ca / paid.length : 0) + "</strong></div>";
+      renderSales(paid);
       if (!list.length) { $("#orders").innerHTML = '<div class="admin-empty">Aucune commande pour le moment.</div>'; return; }
       $("#orders").innerHTML = '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Commande</th><th>Client</th><th>Livraison</th><th>Articles</th><th class="num">Total</th></tr></thead><tbody>' +
         list.map(function (o) {
@@ -62,6 +64,38 @@
             '<td class="num"><strong>' + euros(o.total) + "</strong>" + (o.shipping ? '<br><span class="muted">dont port ' + euros(o.shipping) + "</span>" : "") + "</td></tr>";
         }).join("") + "</tbody></table></div>";
     });
+  }
+
+  // Ventes : quantités et montants par produit, puis par mois.
+  function renderSales(paid) {
+    if (!paid.length) { $("#sales").innerHTML = '<div class="admin-empty">Aucune vente pour le moment.</div>'; return; }
+    var byProduct = {}, byMonth = {};
+    paid.forEach(function (o) {
+      var m = new Date(o.created).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+      if (!byMonth[m]) byMonth[m] = { orders: 0, total: 0, at: o.created };
+      byMonth[m].orders += 1; byMonth[m].total += o.total;
+      o.items.forEach(function (i) {
+        var key = i.productId || i.name.replace(/\s*\(.*\)$/, "");
+        var name = i.name.replace(/\s*\(.*\)$/, "");
+        if (!byProduct[key]) byProduct[key] = { name: name, qty: 0, total: 0, variants: {} };
+        var p = byProduct[key];
+        p.qty += i.qty; p.total += i.total;
+        var v = (i.name.match(/\((.*)\)$/) || [])[1];
+        if (v) p.variants[v] = (p.variants[v] || 0) + i.qty;
+      });
+    });
+    var prods = Object.keys(byProduct).map(function (k) { return byProduct[k]; }).sort(function (a, b) { return b.total - a.total; });
+    var months = Object.keys(byMonth).map(function (k) { return { name: k, o: byMonth[k] }; }).sort(function (a, b) { return b.o.at - a.o.at; });
+    $("#sales").innerHTML =
+      '<h2 class="admin__h2">Par produit</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produit</th><th>Détail des variantes</th><th class="num">Quantité</th><th class="num">Montant</th></tr></thead><tbody>' +
+      prods.map(function (p) {
+        var vs = Object.keys(p.variants).map(function (v) { return esc(v) + " × " + p.variants[v]; }).join("<br>");
+        return "<tr><td>" + esc(p.name) + '</td><td class="muted">' + (vs || "—") + '</td><td class="num">' + p.qty + '</td><td class="num"><strong>' + euros(p.total) + "</strong></td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<h2 class="admin__h2">Par mois</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Mois</th><th class="num">Commandes</th><th class="num">Chiffre d\'affaires</th></tr></thead><tbody>' +
+      months.map(function (m) {
+        return "<tr><td>" + esc(m.name.charAt(0).toUpperCase() + m.name.slice(1)) + '</td><td class="num">' + m.o.orders + '</td><td class="num"><strong>' + euros(m.o.total) + "</strong></td></tr>";
+      }).join("") + "</tbody></table></div>";
   }
 
   var CATS = { museliere: "Muselières", accessoire: "Boire et manger", voiture: "Voiture", kit: "Kits" };
@@ -99,6 +133,7 @@
         });
         $("#tab-orders").hidden = t !== "orders";
         $("#tab-products").hidden = t !== "products";
+        $("#tab-sales").hidden = t !== "sales";
       });
     });
     api("/api/admin/me").then(function (d) { if (d.ok) showDash(); else showLogin(); });

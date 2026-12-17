@@ -29,3 +29,4 @@
 .admin-empty { background: #fff; padding: 32px; box-shadow: inset 0 0 0 1px var(--bordure); color: var(--texte); }
 [hidden] { display: none !important; }
 .admin__login .input { flex: none; width: 100%; min-height: 48px; }
+.admin__h2 { font-size: 1.6rem; margin: 8px 0 14px; } .admin__h2 + .admin-table-wrap { margin-bottom: 36px; }
