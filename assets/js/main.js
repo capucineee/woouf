@@ -149,6 +149,11 @@
       '<div class="card__body"><span class="tag">' + esc(p.tag) + "</span>" +
       '<h3 class="card__title"><a href="produit.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + "</a></h3>" +
       "<p>" + esc(p.short) + "</p>" +
+      (p.colors && p.colors.length
+        ? '<div class="card__colors" aria-label="' + p.colors.length + ' couleurs disponibles">' + p.colors.map(function (c) {
+            return '<span class="dot" title="' + esc(c.name) + '" style="background:' + esc(c.hex) + '"></span>';
+          }).join("") + '<span class="card__colors-label">' + p.colors.length + " couleurs</span></div>"
+        : "") +
       '<div class="card__foot"><span class="price">' + euros(p.price) + "</span>" +
       (needsChoice
         ? '<a class="btn btn--small" href="produit.html?id=' + encodeURIComponent(p.id) + '">Choisir</a>'
