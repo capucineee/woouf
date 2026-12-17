@@ -290,8 +290,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Le plus complet",
     "price": 79.9,
-    "image": "assets/img/produits/ceinture-securite-reglable-1.jpg",
-    "images": ["assets/img/produits/ceinture-securite-reglable-1.jpg"],
+    "image": "assets/img/produits/kit-premier-voyage-1.jpg",
+    "images": ["assets/img/produits/kit-premier-voyage-1.jpg", "assets/img/produits/museliere-panier-reglable-1.jpg", "assets/img/produits/gourde-inox-bol-silicone-1.jpg", "assets/img/produits/gamelle-pliable-1.jpg", "assets/img/produits/ceinture-securite-reglable-1.jpg", "assets/img/produits/distributeur-sacs-1.jpg"],
     "illustration": "kit",
     "short": "Muselière panier, gourde inox, gamelle pliable, ceinture de sécurité et distributeur de sacs.",
     "description": "Pour un premier voyage avec votre chien, en train ou en voiture : tout l'essentiel réuni dans un seul kit.",
@@ -302,16 +302,15 @@ root.WOUF_PRODUCTS = [
       "La ceinture de sécurité réglable.",
       "Le distributeur de sacs."
     ],
-    "sizes": [
-      "Taille 1",
-      "Taille 2",
-      "Taille 3",
-      "Taille 4",
-      "Taille 5",
-      "Taille 6",
-      "Taille 7"
+    "components": [
+      { "id": "museliere-panier-reglable", "label": "Muselière panier réglable", "size": true, "color": true },
+      { "id": "gourde-inox-bol-silicone", "label": "Gourde inox", "color": true },
+      { "id": "gamelle-pliable", "label": "Gamelle pliable", "size": true, "color": true },
+      { "id": "ceinture-securite-reglable", "label": "Ceinture de sécurité", "size": true, "color": true },
+      { "id": "distributeur-sacs", "label": "Distributeur de sacs", "color": true }
     ],
-    "optionLabel": "Taille de la muselière"
+    "sizes": [],
+    "optionLabel": ""
   },
   {
     "id": "kit-grand-chien",
@@ -320,8 +319,8 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Grands chiens",
     "price": 99.9,
-    "image": "assets/img/produits/housse-banquette-hamac-1.jpg",
-    "images": ["assets/img/produits/housse-banquette-hamac-1.jpg"],
+    "image": "assets/img/produits/kit-grand-chien-1.jpg",
+    "images": ["assets/img/produits/kit-grand-chien-1.jpg", "assets/img/produits/museliere-silicone-souple-0.jpg", "assets/img/produits/bouteille-voyage-bol-integre-1.jpg", "assets/img/produits/gamelle-pliable-1.jpg", "assets/img/produits/housse-banquette-hamac-1.jpg", "assets/img/produits/ceinture-securite-reglable-1.jpg"],
     "illustration": "kit",
     "short": "Muselière en silicone souple, bouteille 500 ml, gamelle, housse de banquette et ceinture de sécurité.",
     "description": "Tout pour voyager avec un grand chien : en train avec sa muselière souple, en voiture avec la housse hamac et la ceinture.",
@@ -332,17 +331,33 @@ root.WOUF_PRODUCTS = [
       "La housse de banquette hamac.",
       "La ceinture de sécurité réglable."
     ],
-    "sizes": [
-      "Taille 3",
-      "Taille 4",
-      "Taille 5",
-      "Taille 6",
-      "Taille 7",
-      "Taille 8"
+    "components": [
+      { "id": "museliere-silicone-souple", "label": "Muselière silicone souple", "size": true, "color": true },
+      { "id": "bouteille-voyage-bol-integre", "label": "Bouteille de voyage 500 ml" },
+      { "id": "gamelle-pliable", "label": "Gamelle pliable", "size": true, "color": true },
+      { "id": "housse-banquette-hamac", "label": "Housse de banquette hamac", "size": true, "color": true },
+      { "id": "ceinture-securite-reglable", "label": "Ceinture de sécurité", "size": true, "color": true }
     ],
-    "optionLabel": "Taille de la muselière"
+    "sizes": [],
+    "optionLabel": ""
   }
 ];
+
+/* Kits : les choix (taille, couleur) de chaque article du kit viennent de sa fiche produit. */
+root.WOUF_PRODUCTS.forEach(function (kit) {
+  if (!kit.components) return;
+  kit.choices = [];
+  kit.components.forEach(function (c) {
+    var item = root.WOUF_PRODUCTS.filter(function (p) { return p.id === c.id; })[0];
+    if (!item) return;
+    if (c.size && item.sizes && item.sizes.length) {
+      kit.choices.push({ key: c.id + ":size", group: c.label, label: item.optionLabel || "Taille", values: item.sizes.slice() });
+    }
+    if (c.color && item.colors && item.colors.length) {
+      kit.choices.push({ key: c.id + ":color", group: c.label, label: "Couleur", colors: item.colors.slice() });
+    }
+  });
+});
 
 root.WOUF_CATEGORIES = {
   museliere: "Muselières",

@@ -52,15 +52,29 @@
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* stockage indisponible */ }
     updateCount();
   }
-  function variantLabel(l) {
-    return [l.size, l.color].filter(Boolean).join(" · ");
+  function optionsLabel(l) {
+    var p = findProduct(l.id);
+    if (!p || !p.choices || !l.options) return "";
+    var groups = [];
+    p.choices.forEach(function (c) {
+      var v = l.options[c.key];
+      if (!v) return;
+      var g = groups.filter(function (x) { return x.name === c.group; })[0];
+      if (!g) { g = { name: c.group, values: [] }; groups.push(g); }
+      g.values.push(v);
+    });
+    return groups.map(function (g) { return g.name + " : " + g.values.join(", "); }).join(" · ");
   }
-  function addToCart(id, size, qty, color) {
+  function variantLabel(l) {
+    return [l.size, l.color, optionsLabel(l)].filter(Boolean).join(" · ");
+  }
+  function addToCart(id, size, qty, color, options) {
     var cart = getCart();
     var line = null;
-    for (var i = 0; i < cart.length; i++) if (cart[i].id === id && cart[i].size === (size || "") && (cart[i].color || "") === (color || "")) line = cart[i];
+    var optKey = JSON.stringify(options || {});
+    for (var i = 0; i < cart.length; i++) if (cart[i].id === id && cart[i].size === (size || "") && (cart[i].color || "") === (color || "") && JSON.stringify(cart[i].options || {}) === optKey) line = cart[i];
     if (line) line.qty += qty || 1;
-    else cart.push({ id: id, size: size || "", color: color || "", qty: qty || 1 });
+    else cart.push({ id: id, size: size || "", color: color || "", options: options || {}, qty: qty || 1 });
     saveCart(cart);
     var p = findProduct(id);
     toast((p ? p.name : "Produit") + " ajouté au panier.");
@@ -143,7 +157,7 @@
 
   /* ---------- Carte produit ---------- */
   function productCard(p) {
-    var needsChoice = (p.sizes && p.sizes.length) || (p.colors && p.colors.length);
+    var needsChoice = (p.sizes && p.sizes.length) || (p.colors && p.colors.length) || (p.choices && p.choices.length);
     return '<article class="card">' +
       '<div class="visual visual--card">' + illustration(p, 180) + "</div>" +
       '<div class="card__body"><span class="tag">' + esc(p.tag) + "</span>" +
@@ -242,12 +256,28 @@
         (isMuzzle ? '<a href="guide-des-tailles.html">Comment choisir ? Voir le guide des tailles</a>' : "") + "</div>"
       : "";
     var colors = p.colors || [];
-    var colorField = colors.length
-      ? '<fieldset class="field swatches"><legend>Couleur : <span id="color-name">' + (colors.length === 1 ? esc(colors[0].name) : "à choisir") + "</span></legend><div class=\"swatches__row\">" +
-        colors.map(function (c, i) {
-          return '<label class="swatch" title="' + esc(c.name) + '"><input type="radio" name="color" value="' + esc(c.name) + '"' + (colors.length === 1 ? " checked" : "") + '><span style="background:' + esc(c.hex) + '"></span><span class="sr-only">' + esc(c.name) + "</span></label>";
-        }).join("") + "</div></fieldset>"
-      : "";
+    function swatches(name, list, legend) {
+      return '<fieldset class="field swatches"><legend>' + esc(legend) + ' : <span data-color-name="' + esc(name) + '">' + (list.length === 1 ? esc(list[0].name) : "à choisir") + "</span></legend><div class=\"swatches__row\">" +
+        list.map(function (c) {
+          return '<label class="swatch" title="' + esc(c.name) + '"><input type="radio" name="' + esc(name) + '" value="' + esc(c.name) + '"' + (list.length === 1 ? " checked" : "") + '><span style="background:' + esc(c.hex) + '"></span><span class="sr-only">' + esc(c.name) + "</span></label>";
+        }).join("") + "</div></fieldset>";
+    }
+    var colorField = colors.length ? swatches("color", colors, "Couleur") : "";
+    var choices = p.choices || [];
+    var kitField = "";
+    if (choices.length) {
+      var groupNames = [];
+      choices.forEach(function (c) { if (groupNames.indexOf(c.group) < 0) groupNames.push(c.group); });
+      kitField = '<div class="kit-choices"><h2 class="kit-choices__title">Personnalisez votre kit</h2>' + groupNames.map(function (g, gi) {
+        return '<div class="kit-choice"><h3><span>' + (gi + 1) + "</span>" + esc(g) + "</h3>" +
+          choices.filter(function (c) { return c.group === g; }).map(function (c) {
+            var name = "opt-" + c.key;
+            if (c.colors) return swatches(name, c.colors, c.label);
+            return '<div class="field"><label for="' + esc(name) + '">' + esc(c.label) + '</label><select class="input" id="' + esc(name) + '" data-choice="' + esc(c.key) + '"><option value="">Choisir…</option>' +
+              c.values.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("") + "</select></div>";
+          }).join("") + "</div>";
+      }).join("") + (isMuzzle || p.category === "kit" ? '<a href="guide-des-tailles.html">Comment choisir la taille ? Voir le guide des tailles</a>' : "") + "</div>";
+    }
     el.innerHTML =
       '<p class="breadcrumb"><a href="boutique.html">Boutique</a> / <a href="boutique.html?cat=' + p.category + '">' + esc(CATEGORIES[p.category] || "") + "</a></p>" +
       '<div class="product"><div class="product__visual"><div class="visual visual--square visual--product" id="main-visual">' + illustration(p, 320) + "</div>" +
@@ -264,6 +294,7 @@
       }).join("") + "</ul>" +
       colorField +
       sizeField +
+      kitField +
       '<div class="actions" style="align-items:center"><div class="qty"><button type="button" data-q="-1" aria-label="Retirer un">−</button><input id="qty" type="number" min="1" max="20" value="1" aria-label="Quantité"><button type="button" data-q="1" aria-label="Ajouter un">+</button></div>' +
       '<button class="btn" type="button" id="add">Ajouter au panier</button></div>' +
       '<p class="form-msg" id="add-msg" role="status"></p>' +
@@ -277,8 +308,11 @@
         el.querySelectorAll(".thumb").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       });
     });
-    el.querySelectorAll('input[name="color"]').forEach(function (r) {
-      r.addEventListener("change", function () { $("#color-name").textContent = r.value; });
+    el.querySelectorAll(".swatch input").forEach(function (r) {
+      r.addEventListener("change", function () {
+        var label = el.querySelector('[data-color-name="' + r.name + '"]');
+        if (label) label.textContent = r.value;
+      });
     });
     var qty = $("#qty");
     el.querySelectorAll("[data-q]").forEach(function (b) {
@@ -300,8 +334,24 @@
         $("#add-msg").textContent = "Choisissez d'abord une couleur.";
         return;
       }
+      var options = {};
+      for (var ci = 0; ci < choices.length; ci++) {
+        var c = choices[ci];
+        var v = "";
+        if (c.colors) {
+          var r = el.querySelector('input[name="opt-' + c.key + '"]:checked');
+          v = r ? r.value : "";
+        } else {
+          v = el.querySelector('[data-choice="' + c.key + '"]').value;
+        }
+        if (!v) {
+          $("#add-msg").textContent = "Choisissez " + (c.colors ? "la couleur" : "la " + c.label.toLowerCase()) + " : " + c.group + ".";
+          return;
+        }
+        options[c.key] = v;
+      }
       $("#add-msg").textContent = "";
-      addToCart(p.id, size, Math.min(20, Math.max(1, parseInt(qty.value, 10) || 1)), color);
+      addToCart(p.id, size, Math.min(20, Math.max(1, parseInt(qty.value, 10) || 1)), color, options);
     });
   }
 
@@ -423,7 +473,7 @@
       el.innerHTML = '<div class="stack" style="align-items:flex-start"><p class="lead">Votre panier est vide.</p><a class="btn" href="boutique.html">Découvrir la boutique</a></div>';
       return;
     }
-    var lines = cart.map(function (l) { var p = findProduct(l.id); return { id: p.id, name: p.name, price: p.price, size: l.size, color: l.color || "", qty: l.qty }; });
+    var lines = cart.map(function (l) { var p = findProduct(l.id); return { id: p.id, name: p.name, price: p.price, size: l.size, color: l.color || "", options: l.options || {}, qty: l.qty }; });
     var t = totals(cart);
     $("#checkout-summary").innerHTML = summaryHtml(lines, t);
 

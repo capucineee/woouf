@@ -250,3 +250,12 @@ tr:last-child td { border-bottom: 0; }
 .card__colors { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .card__colors .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .12); }
 .card__colors-label { font-size: .85rem; color: var(--texte); margin-left: 4px; }
+
+/* Kits : choix par article */
+.kit-choices { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--bordure); padding-top: 18px; }
+.kit-choices__title { font-size: 1.2rem; color: var(--vert-foret); }
+.kit-choice { background: #fff; border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.kit-choice h3 { font-size: 1rem; color: var(--vert-foret); display: flex; align-items: center; gap: 10px; }
+.kit-choice h3 span { width: 24px; height: 24px; border-radius: 50%; background: var(--or); color: var(--vert-foret); font-size: .8rem; display: inline-flex; align-items: center; justify-content: center; }
+.kit-choice .field { margin: 0; }
+.kit-choice select.input { max-width: 260px; }
