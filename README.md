@@ -22,7 +22,7 @@ Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est pub
 
 ## Modifier le site
 
-- **Produits, prix, tailles, photos** : tout est dans `assets/js/products.js`. Pour mettre une photo, déposez-la dans `assets/img/produits/` et indiquez son chemin dans le champ `image` du produit.
+- **Produits, prix, tailles, photos** : tout est dans `assets/js/products.js` (15 produits, repris du fichier de sourcing `wouf-voyage-sourcing-aliexpress.xlsx` avec ses prix de vente conseillés). Pour mettre une photo, déposez-la dans `assets/img/produits/` et indiquez son chemin dans le champ `image` du produit.
 - **Frais de livraison** : en bas de `assets/js/products.js` (`freeFrom` et `price`).
 - **Couleurs** : en haut de `assets/css/style.css`.
 - **Menu et pied de page** : dans `assets/js/main.js` (fonction `renderLayout`).
@@ -32,7 +32,7 @@ Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est pub
 - [ ] Remplir les tableaux de tailles (`guide-des-tailles.html`) avec les mesures réelles des fournisseurs.
 - [ ] Compléter les mentions légales, les CGV, les délais et le transporteur de livraison.
 - [ ] Remplacer l'adresse `contact@exemple.fr` dans `assets/js/main.js`.
-- [ ] Ajouter les photos des produits.
+- [ ] Ajouter les photos des produits : vos propres photos, ou celles des vendeurs uniquement avec leur autorisation écrite.
 - [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
 - [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).
 - [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.

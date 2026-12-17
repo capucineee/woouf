@@ -32,6 +32,9 @@
     "bag": '<rect x="30" y="54" width="140" height="84" rx="14" fill="none" stroke="' + G + '" stroke-width="5"/><path d="M70 54 C70 26 130 26 130 54" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/><path d="M44 70 V122 M56 70 V122 M144 70 V122 M156 70 V122" stroke="' + G + '" stroke-width="3"/><rect x="76" y="76" width="48" height="34" rx="6" fill="none" stroke="' + G + '" stroke-width="3"/>',
     "bottle": '<rect x="78" y="36" width="44" height="110" rx="16" fill="none" stroke="' + G + '" stroke-width="5"/><rect x="88" y="22" width="24" height="14" rx="4" fill="none" stroke="' + G + '" stroke-width="4"/><path d="M122 46 C156 46 164 70 152 88 C144 98 128 96 122 92" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/><path d="M88 100 H112" stroke="' + G + '" stroke-width="3"/>',
     "bowl": '<path d="M40 86 H160 L146 130 H54 Z" fill="none" stroke="' + G + '" stroke-width="5" stroke-linejoin="round"/><path d="M50 98 H150 M56 112 H144" stroke="' + G + '" stroke-width="3"/><circle cx="150" cy="62" r="12" fill="none" stroke="' + O + '" stroke-width="5"/><path d="M150 74 V86" stroke="' + O + '" stroke-width="5"/>',
+    "car-seat": '<path d="M30 40 L60 120 H160 L170 40" fill="none" stroke="' + G + '" stroke-width="5" stroke-linejoin="round"/><path d="M30 40 C20 30 22 20 34 20 M170 40 C180 30 178 20 166 20" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/><path d="M48 80 H166 M62 120 V140 M158 120 V140" stroke="' + G + '" stroke-width="3"/><path d="M80 60 L90 100 M110 60 L110 100 M140 60 L130 100" stroke="' + G + '" stroke-width="2" stroke-dasharray="4 6"/>',
+    "harness": '<path d="M30 120 C60 120 70 60 100 60" fill="none" stroke="' + G + '" stroke-width="6" stroke-linecap="round"/><rect x="100" y="48" width="26" height="24" rx="5" fill="none" stroke="' + G + '" stroke-width="5"/><path d="M126 60 H150" stroke="' + G + '" stroke-width="5"/><circle cx="160" cy="60" r="10" fill="none" stroke="' + O + '" stroke-width="5"/><rect x="18" y="112" width="24" height="18" rx="4" fill="none" stroke="' + O + '" stroke-width="5"/>',
+    "dispenser": '<rect x="70" y="50" width="60" height="80" rx="24" fill="none" stroke="' + G + '" stroke-width="5"/><path d="M100 50 V34" stroke="' + G + '" stroke-width="5"/><circle cx="100" cy="28" r="8" fill="none" stroke="' + O + '" stroke-width="5"/><path d="M100 130 C100 146 120 146 128 140" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/><path d="M82 72 H118 M82 90 H118 M82 108 H118" stroke="' + G + '" stroke-width="3"/>',
     "kit": '<rect x="34" y="62" width="132" height="76" rx="8" fill="none" stroke="' + G + '" stroke-width="5"/><path d="M34 84 H166 M100 62 V138" stroke="' + G + '" stroke-width="3"/><path d="M100 62 C84 34 62 40 72 56 M100 62 C116 34 138 40 128 56" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/>'
   };
   function illustration(p, size) {
@@ -127,7 +130,7 @@
       footer.outerHTML =
         '<footer class="footer"><div class="wrap footer__inner">' +
         '<div class="footer__col footer__col--brand"><img src="assets/img/logo.svg" alt="Wouf Voyage" width="140" height="38" style="filter: brightness(0) invert(0.95)"><p>Des accessoires de voyage pensés pour le bien-être de votre chien.</p></div>' +
-        '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=transport">Transport</a><a href="boutique.html?cat=accessoire">Accessoires</a><a href="boutique.html?cat=kit">Kits</a></div>' +
+        '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=transport">Transport</a><a href="boutique.html?cat=accessoire">Boire et manger</a><a href="boutique.html?cat=voiture">Voiture</a><a href="boutique.html?cat=kit">Kits</a></div>' +
         '<div class="footer__col"><strong>Aide</strong><a href="guide-des-tailles.html">Guide des tailles</a><a href="livraison-retours.html">Livraison et retours</a><a href="guides.html">Guides de voyage</a><a href="mailto:contact@exemple.fr">Contact</a></div>' +
         '<div class="footer__col"><strong>La marque</strong><a href="engagements.html">Nos engagements</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">CGV</a></div>' +
         '</div><div class="wrap footer__legal">© ' + new Date().getFullYear() + " Wouf Voyage</div></footer>";
@@ -169,7 +172,7 @@
     var el = $("[data-hero-illus]");
     if (!el) return;
     el.innerHTML = '<div><img src="assets/img/logo.svg" alt="" width="260" height="70"></div>' +
-      ["museliere-museau-moyen", "sac-transport-cabine"].map(function (id) {
+      ["museliere-panier-reglable", "sac-transport-cabine"].map(function (id) {
         return "<div>" + illustration(findProduct(id), 170) + "</div>";
       }).join("");
   }
@@ -179,24 +182,45 @@
     var grid = $("#shop-grid");
     if (!grid) return;
     var filters = $("#shop-filters");
+    var MUSEAUX = window.WOUF_MUSEAUX || {};
     var params = new URLSearchParams(location.search);
     var current = params.get("cat") || "all";
+    var museau = params.get("museau") || "all";
+    if (museau !== "all") current = "museliere";
     var cats = [["all", "Tout"]].concat(Object.keys(CATEGORIES).map(function (k) { return [k, CATEGORIES[k]]; }));
+    var shapes = [["all", "Toutes les formes"]].concat(Object.keys(MUSEAUX).map(function (k) { return [k, MUSEAUX[k]]; }));
 
-    function draw() {
-      filters.innerHTML = cats.map(function (c) {
-        return '<button class="chip" type="button" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === current) + '">' + esc(c[1]) + "</button>";
+    function chips(list, attr, value) {
+      return list.map(function (c) {
+        return '<button class="chip" type="button" ' + attr + '="' + c[0] + '" aria-pressed="' + (c[0] === value) + '">' + esc(c[1]) + "</button>";
       }).join("");
-      var list = PRODUCTS.filter(function (p) { return current === "all" || p.category === current; });
-      grid.innerHTML = list.map(productCard).join("");
+    }
+    function draw() {
+      filters.innerHTML = '<div class="filters__row" role="group" aria-label="Catégorie">' + chips(cats, "data-cat", current) + "</div>" +
+        (current === "museliere"
+          ? '<div class="filters__row" role="group" aria-label="Forme de museau"><span class="filters__label">Forme de museau :</span>' + chips(shapes, "data-museau", museau) + ' <a href="guide-des-tailles.html" class="filters__help">Comment savoir ?</a></div>'
+          : "");
+      var list = PRODUCTS.filter(function (p) {
+        if (current !== "all" && p.category !== current) return false;
+        if (current === "museliere" && museau !== "all" && p.museau !== museau) return false;
+        return true;
+      });
+      grid.innerHTML = list.length ? list.map(productCard).join("") : '<p class="muted">Aucun produit dans cette sélection pour le moment.</p>';
       bindAddButtons(grid);
+      var count = $("#shop-count");
+      if (count) count.textContent = list.length + (list.length > 1 ? " produits" : " produit");
+      function sync() {
+        var q = [];
+        if (current !== "all") q.push("cat=" + current);
+        if (current === "museliere" && museau !== "all") q.push("museau=" + museau);
+        history.replaceState(null, "", "boutique.html" + (q.length ? "?" + q.join("&") : ""));
+        draw();
+      }
       filters.querySelectorAll("[data-cat]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          current = b.getAttribute("data-cat");
-          var url = current === "all" ? "boutique.html" : "boutique.html?cat=" + current;
-          history.replaceState(null, "", url);
-          draw();
-        });
+        b.addEventListener("click", function () { current = b.getAttribute("data-cat"); museau = "all"; sync(); });
+      });
+      filters.querySelectorAll("[data-museau]").forEach(function (b) {
+        b.addEventListener("click", function () { museau = b.getAttribute("data-museau"); sync(); });
       });
     }
     draw();
@@ -212,9 +236,9 @@
       return;
     }
     document.title = p.name + " — Wouf Voyage";
-    var isMuzzle = p.category === "museliere" || p.id === "kit-grand-chien";
+    var isMuzzle = p.category === "museliere" || /muselière/i.test(p.optionLabel || "");
     var sizeField = p.sizes.length
-      ? '<div class="field"><label for="size">' + (p.id === "kit-grand-chien" ? "Forme de museau" : "Taille") + '</label><select class="input" id="size" required><option value="">Choisir…</option>' +
+      ? '<div class="field"><label for="size">' + esc(p.optionLabel || "Option") + '</label><select class="input" id="size" required><option value="">Choisir…</option>' +
         p.sizes.map(function (s) { return "<option>" + esc(s) + "</option>"; }).join("") + "</select>" +
         (isMuzzle ? '<a href="guide-des-tailles.html">Comment choisir ? Voir le guide des tailles</a>' : "") + "</div>"
       : "";

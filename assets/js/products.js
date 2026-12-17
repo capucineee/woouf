@@ -1,161 +1,375 @@
 /* Catalogue Wouf Voyage.
+   Source : wouf-voyage-sourcing-aliexpress.xlsx (prix de vente conseillés).
    Pour ajouter ou modifier un produit, il suffit d'éditer ce tableau.
    - id : identifiant unique (utilisé dans l'adresse produit.html?id=...)
+   - category : museliere, accessoire, transport, voiture ou kit
+   - museau : court, moyen ou long pour les muselières (null sinon)
    - price : prix en euros TTC
    - image : chemin d'une photo (ex. "assets/img/produits/museliere-court.jpg").
-     Laisser vide ("") pour afficher l'illustration en attendant la photo.
-   - sizes : tailles proposées (laisser [] si taille unique) */
+     Laisser vide ("") pour afficher l'illustration en attendant vos photos.
+   - sizes : options proposées (tailles, contenances), [] si modèle unique
+   - optionLabel : nom de l'option affiché sur la fiche (ex. "Taille") */
 (function (root) {
 root.WOUF_PRODUCTS = [
   {
-    id: "museliere-museau-court",
-    name: "Muselière panier — museau court",
-    category: "museliere",
-    tag: "Bouledogue, carlin, boxer",
-    price: 19.9,
-    image: "",
-    illustration: "muzzle-short",
-    short: "Forme large et peu profonde, très ouverte devant le nez. Pensée pour les chiens brachycéphales.",
-    description: "Les chiens à museau court respirent déjà moins facilement que les autres. Cette muselière panier est large, peu profonde et très ouverte devant le nez, pour ne jamais gêner la respiration. Elle tient grâce à une sangle sur la tête plutôt qu'en serrant le museau.",
-    points: [
-      "Il halète et boit librement.",
-      "Très ouverte devant le nez, rien n'appuie sur la truffe.",
-      "Maintien par sangle de tête réglable.",
-      "Silicone souple, sans odeur ni bord coupant."
+    "id": "museliere-panier-museau-long",
+    "name": "Muselière panier — museau long",
+    "category": "museliere",
+    "museau": "long",
+    "tag": "Lévrier, whippet, galgo",
+    "price": 19.9,
+    "image": "",
+    "illustration": "muzzle-long",
+    "short": "Panier allongé pensé pour les museaux fins et longs. Il halète et boit librement.",
+    "description": "Les lévriers et les chiens à museau long ont besoin d'une muselière qui suit la ligne de leur tête. Ce panier allongé laisse la gueule s'ouvrir : votre chien halète, boit et peut recevoir une friandise.",
+    "points": [
+      "Forme allongée, adaptée aux museaux longs.",
+      "Il peut haleter et boire.",
+      "Sangles réglables.",
+      "Trois tailles : S, M et L."
     ],
-    sizes: ["S", "M", "L"]
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "optionLabel": "Taille"
   },
   {
-    id: "museliere-museau-moyen",
-    name: "Muselière panier — museau moyen",
-    category: "museliere",
-    tag: "Labrador, berger australien, beagle",
-    price: 19.9,
-    image: "",
-    illustration: "muzzle-medium",
-    short: "Le panier classique, le plus courant. Il peut haleter, boire et prendre une friandise.",
-    description: "La forme qui convient à la majorité des chiens. Le panier laisse la gueule s'ouvrir : votre chien halète normalement, boit pendant le trajet et peut recevoir une friandise à travers.",
-    points: [
-      "Il halète, boit et prend une friandise.",
-      "Silicone souple, sans odeur ni bord coupant.",
-      "Sangles réglables et rembourrées.",
-      "Du XS au XL."
+    "id": "museliere-panier-reglable",
+    "name": "Muselière panier réglable",
+    "category": "museliere",
+    "museau": "moyen",
+    "tag": "Petits et moyens chiens, 1 à 30 kg",
+    "price": 19.9,
+    "image": "",
+    "illustration": "muzzle-medium",
+    "short": "Le panier classique, en 7 tailles, pour les chiens de 1 à 30 kg.",
+    "description": "Une muselière panier légère qui convient à la plupart des chiens à museau moyen. La gueule reste libre : il halète normalement et boit pendant le trajet.",
+    "points": [
+      "Il peut haleter et boire.",
+      "Sangles réglables.",
+      "7 tailles, pour les chiens de 1 à 30 kg.",
+      "Un guide pour mesurer son museau."
     ],
-    sizes: ["XS", "S", "M", "L", "XL"]
+    "sizes": [
+      "Taille 1",
+      "Taille 2",
+      "Taille 3",
+      "Taille 4",
+      "Taille 5",
+      "Taille 6",
+      "Taille 7"
+    ],
+    "optionLabel": "Taille"
   },
   {
-    id: "museliere-museau-long",
-    name: "Muselière panier — museau long",
-    category: "museliere",
-    tag: "Lévrier, colley, berger allemand",
-    price: 19.9,
-    image: "",
-    illustration: "muzzle-long",
-    short: "Panier allongé et étroit, qui suit la ligne du museau sans appuyer sur le bout du nez.",
-    description: "Pour les chiens dolichocéphales, une muselière classique est souvent trop courte et appuie sur le bout du nez. Ce modèle allongé suit la forme du museau et laisse la gueule s'ouvrir librement.",
-    points: [
-      "Forme allongée, rien n'appuie sur la truffe.",
-      "Il halète et boit librement.",
-      "Silicone souple, sans odeur ni bord coupant.",
-      "Sangles réglables."
+    "id": "museliere-silicone-souple",
+    "name": "Muselière panier en silicone souple",
+    "category": "museliere",
+    "museau": "moyen",
+    "tag": "Moyens et grands chiens",
+    "price": 24.9,
+    "image": "",
+    "illustration": "muzzle-medium",
+    "short": "Un panier en silicone souple, plus doux au contact, avec une attache rapide.",
+    "description": "La version la plus douce de nos muselières panier : le silicone souple épouse la forme du museau sans le serrer. L'attache rapide la met et l'enlève en quelques secondes.",
+    "points": [
+      "Silicone souple, doux au contact.",
+      "Il peut haleter et boire.",
+      "Attache rapide.",
+      "Tailles 3 à 8, pour les moyens et grands chiens."
     ],
-    sizes: ["S", "M", "L", "XL"]
+    "sizes": [
+      "Taille 3",
+      "Taille 4",
+      "Taille 5",
+      "Taille 6",
+      "Taille 7",
+      "Taille 8"
+    ],
+    "optionLabel": "Taille"
   },
   {
-    id: "sac-transport-cabine",
-    name: "Sac de transport cabine",
-    category: "transport",
-    tag: "Petits chiens",
-    price: 54.9,
-    image: "",
-    illustration: "bag",
-    short: "Aéré des deux côtés, base rigide, 45 × 30 × 25 cm : le format accepté dans la plupart des trains.",
-    description: "Un sac souple et pliable aux dimensions acceptées dans la plupart des trains en France (45 × 30 × 25 cm maximum). Les aérations des deux côtés et la base rigide lui permettent de voyager allongé, au calme.",
-    points: [
-      "Dimensions : 45 × 30 × 25 cm.",
-      "Aérations en filet des deux côtés.",
-      "Base rigide et coussin lavable.",
-      "Poche pour les papiers et le carnet de santé."
+    "id": "museliere-panier-reflechissante",
+    "name": "Muselière panier réfléchissante",
+    "category": "museliere",
+    "museau": "moyen",
+    "tag": "Moyens et grands chiens",
+    "price": 19.9,
+    "image": "",
+    "illustration": "muzzle-medium",
+    "short": "Un panier aéré avec des bandes réfléchissantes, pour être vu le soir et dans les gares.",
+    "description": "Une muselière panier respirante, avec des bandes réfléchissantes pour les promenades du soir et les quais mal éclairés. La gueule reste libre pour haleter et boire.",
+    "points": [
+      "Bandes réfléchissantes.",
+      "Il peut haleter et boire.",
+      "Sangles réglables.",
+      "Tailles 0 à 6."
     ],
-    sizes: []
+    "sizes": [
+      "Taille 0",
+      "Taille 1",
+      "Taille 2",
+      "Taille 3",
+      "Taille 4",
+      "Taille 5",
+      "Taille 6"
+    ],
+    "optionLabel": "Taille"
   },
   {
-    id: "gourde-bol-integre",
-    name: "Gourde avec bol intégré",
-    category: "accessoire",
-    tag: "Essentiel",
-    price: 12.9,
-    image: "",
-    illustration: "bottle",
-    short: "Une main suffit pour le faire boire, sans rien renverser. En train comme en balade.",
-    description: "Le bol se déplie, vous appuyez, l'eau monte. Ce qu'il ne boit pas retourne dans la gourde. Indispensable sur un long trajet, surtout quand il fait chaud.",
-    points: [
-      "S'utilise d'une seule main.",
-      "L'eau non bue retourne dans la gourde.",
-      "Bouchon anti-fuite.",
-      "Sans BPA."
+    "id": "museliere-museau-court",
+    "name": "Muselière museau court",
+    "category": "museliere",
+    "museau": "court",
+    "tag": "Bouledogue, carlin, boxer",
+    "price": 29.9,
+    "image": "",
+    "illustration": "muzzle-short",
+    "short": "Une forme large et peu profonde, très ouverte devant le nez, pour les chiens brachycéphales.",
+    "description": "Les chiens à museau court respirent déjà moins facilement que les autres, et les muselières classiques ne leur vont pas. Celle-ci, en plastique et maille, est large et peu profonde, pour ne pas gêner la respiration. Ce modèle est rare : nous le sélectionnons spécialement pour eux.",
+    "points": [
+      "Pensée pour les museaux courts.",
+      "Large et très ouverte devant le nez.",
+      "Plastique et maille aérée.",
+      "Tailles M et L."
     ],
-    sizes: []
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "optionLabel": "Taille"
   },
   {
-    id: "gamelle-pliable",
-    name: "Gamelle pliable",
-    category: "accessoire",
-    tag: "Essentiel",
-    price: 9.9,
-    image: "",
-    illustration: "bowl",
-    short: "Se range à plat dans la poche. Pour l'eau et les croquettes, partout.",
-    description: "Une gamelle en silicone qui se replie à plat et s'accroche au sac avec son mousqueton.",
-    points: [
-      "Se plie à plat.",
-      "Mousqueton inclus.",
-      "Silicone alimentaire, se lave facilement."
+    "id": "gourde-inox-bol-silicone",
+    "name": "Gourde inox avec bol en silicone",
+    "category": "accessoire",
+    "museau": null,
+    "tag": "Petits et moyens chiens",
+    "price": 24.9,
+    "image": "",
+    "illustration": "bottle",
+    "short": "Gourde en inox de 285 ml avec un bol en silicone amovible. Pratique et durable.",
+    "description": "Une gourde en inox avec un bol en silicone qui se détache. Idéale pour faire boire un petit ou moyen chien en train, en voiture ou en balade.",
+    "points": [
+      "Inox, 285 ml.",
+      "Bol en silicone amovible.",
+      "Pour les petits et moyens chiens."
     ],
-    sizes: []
+    "sizes": [],
+    "optionLabel": ""
   },
   {
-    id: "kit-grand-chien",
-    name: "Kit grand chien",
-    category: "kit",
-    tag: "Kit",
-    price: 59.9,
-    image: "",
-    illustration: "kit",
-    short: "Muselière panier, tapis de voyage pliable et gourde. Tout pour qu'il reste couché, au calme.",
-    description: "En train, un grand chien doit porter une muselière et rester couché aux pieds de son maître. Ce kit réunit tout ce qu'il faut pour que ça se passe bien, pour lui comme pour vous.",
-    points: [
-      "Une muselière panier (forme et taille au choix).",
-      "Un tapis de voyage pliable.",
-      "Une gourde avec bol intégré."
+    "id": "bouteille-voyage-bol-integre",
+    "name": "Bouteille de voyage à bol intégré",
+    "category": "accessoire",
+    "museau": null,
+    "tag": "Existe en 500 ml pour les grands chiens",
+    "price": 19.9,
+    "image": "",
+    "illustration": "bottle",
+    "short": "Le bol se déplie, l'eau monte. En 300 ml ou 500 ml pour les grands chiens.",
+    "description": "Une bouteille avec un bol intégré : vous appuyez, l'eau remplit le bol, il boit. Le format 500 ml est fait pour les grands chiens et les longs trajets.",
+    "points": [
+      "Bol intégré.",
+      "Deux contenances : 300 ml ou 500 ml.",
+      "S'utilise d'une main."
     ],
-    sizes: ["Museau court", "Museau moyen", "Museau long"]
+    "sizes": [
+      "300 ml",
+      "500 ml"
+    ],
+    "optionLabel": "Contenance"
   },
   {
-    id: "kit-premier-voyage",
-    name: "Kit premier voyage",
-    category: "kit",
-    tag: "Le plus complet",
-    price: 79.9,
-    image: "",
-    illustration: "kit",
-    short: "Sac de transport, gamelle pliable, jouet à mâcher et pochette pour le carnet de santé.",
-    description: "Pour un petit chien qui part pour la première fois : tout le nécessaire dans un seul colis, et notre guide pour bien préparer le voyage.",
-    points: [
-      "Le sac de transport cabine.",
-      "Une gamelle pliable.",
-      "Un jouet à mâcher pour l'occuper.",
-      "Une pochette pour le carnet de santé et les papiers."
+    "id": "gamelle-pliable",
+    "name": "Gamelle pliable en silicone",
+    "category": "accessoire",
+    "museau": null,
+    "tag": "Essentiel",
+    "price": 9.9,
+    "image": "",
+    "illustration": "bowl",
+    "short": "Se replie à plat dans la poche. Pour l'eau et les croquettes, partout.",
+    "description": "Une gamelle en silicone qui se replie à plat et se glisse dans une poche ou un sac.",
+    "points": [
+      "Se replie à plat.",
+      "Silicone.",
+      "Deux contenances : 350 ml ou 1 L."
     ],
-    sizes: []
+    "sizes": [
+      "350 ml",
+      "1 L"
+    ],
+    "optionLabel": "Contenance"
+  },
+  {
+    "id": "distributeur-sacs",
+    "name": "Distributeur de sacs à déjections",
+    "category": "accessoire",
+    "museau": null,
+    "tag": "Petit plus",
+    "price": 6.9,
+    "image": "",
+    "illustration": "dispenser",
+    "short": "S'accroche à la laisse pour avoir toujours un sac sous la main.",
+    "description": "Un petit distributeur qui s'accroche à la laisse ou au sac de voyage.",
+    "points": [
+      "S'accroche à la laisse.",
+      "Compact."
+    ],
+    "sizes": [],
+    "optionLabel": ""
+  },
+  {
+    "id": "sac-transport-cabine",
+    "name": "Sac de transport souple cabine",
+    "category": "transport",
+    "museau": null,
+    "tag": "Petits chiens",
+    "price": 69.9,
+    "image": "",
+    "illustration": "bag",
+    "short": "Un sac souple et aéré pour les petits chiens, en train, en avion ou en voiture. 43 × 28 × 28 cm.",
+    "description": "Un sac de transport souple et aéré pour les petits chiens. Il mesure 43 × 28 × 28 cm : les transporteurs fixent leurs propres limites de taille (par exemple 45 × 30 × 25 cm dans de nombreux trains), alors vérifiez-les avant de partir.",
+    "points": [
+      "Dimensions : 43 × 28 × 28 cm.",
+      "Souple et aéré.",
+      "Pour les petits chiens."
+    ],
+    "sizes": [],
+    "optionLabel": ""
+  },
+  {
+    "id": "housse-banquette-hamac",
+    "name": "Housse de banquette hamac",
+    "category": "voiture",
+    "museau": null,
+    "tag": "Voiture · grands chiens",
+    "price": 39.9,
+    "image": "",
+    "illustration": "car-seat",
+    "short": "Protège la banquette arrière et empêche votre chien de glisser vers l'avant. Imperméable.",
+    "description": "La housse se fixe aux appuie-têtes avant et arrière et forme un hamac : votre chien voyage à plat, il ne glisse pas dans le pied de la banquette, et vos sièges restent propres.",
+    "points": [
+      "Imperméable.",
+      "Forme hamac : il ne glisse pas vers l'avant.",
+      "Pour les grands chiens."
+    ],
+    "sizes": [],
+    "optionLabel": ""
+  },
+  {
+    "id": "ceinture-securite-reglable",
+    "name": "Ceinture de sécurité réglable",
+    "category": "voiture",
+    "museau": null,
+    "tag": "Voiture · tous les chiens",
+    "price": 12.9,
+    "image": "",
+    "illustration": "harness",
+    "short": "Relie le harnais de votre chien à la ceinture de la voiture. Longueur réglable.",
+    "description": "Un chien attaché ne gêne pas le conducteur et reste à sa place en cas de freinage. Cette ceinture se clipse sur la boucle de la voiture et s'attache à son harnais.",
+    "points": [
+      "Se clipse sur la boucle de ceinture.",
+      "Longueur réglable.",
+      "À utiliser avec un harnais, jamais avec un collier."
+    ],
+    "sizes": [],
+    "optionLabel": ""
+  },
+  {
+    "id": "kit-premier-voyage",
+    "name": "Kit premier voyage",
+    "category": "kit",
+    "museau": null,
+    "tag": "Le plus complet",
+    "price": 79.9,
+    "image": "",
+    "illustration": "kit",
+    "short": "Muselière panier, gourde inox, gamelle pliable, ceinture de sécurité et distributeur de sacs.",
+    "description": "Pour un premier voyage avec votre chien, en train ou en voiture : tout l'essentiel réuni dans un seul kit.",
+    "points": [
+      "La muselière panier réglable (taille au choix).",
+      "La gourde inox avec bol en silicone.",
+      "La gamelle pliable.",
+      "La ceinture de sécurité réglable.",
+      "Le distributeur de sacs."
+    ],
+    "sizes": [
+      "Taille 1",
+      "Taille 2",
+      "Taille 3",
+      "Taille 4",
+      "Taille 5",
+      "Taille 6",
+      "Taille 7"
+    ],
+    "optionLabel": "Taille de la muselière"
+  },
+  {
+    "id": "kit-grand-chien",
+    "name": "Kit grand chien",
+    "category": "kit",
+    "museau": null,
+    "tag": "Grands chiens",
+    "price": 79.9,
+    "image": "",
+    "illustration": "kit",
+    "short": "Muselière en silicone souple, bouteille 500 ml, gamelle, housse de banquette et ceinture de sécurité.",
+    "description": "Tout pour voyager avec un grand chien : en train avec sa muselière souple, en voiture avec la housse hamac et la ceinture.",
+    "points": [
+      "La muselière panier en silicone souple (taille au choix).",
+      "La bouteille de voyage 500 ml.",
+      "La gamelle pliable.",
+      "La housse de banquette hamac.",
+      "La ceinture de sécurité réglable."
+    ],
+    "sizes": [
+      "Taille 3",
+      "Taille 4",
+      "Taille 5",
+      "Taille 6",
+      "Taille 7",
+      "Taille 8"
+    ],
+    "optionLabel": "Taille de la muselière"
+  },
+  {
+    "id": "kit-train-cabine",
+    "name": "Kit train et cabine",
+    "category": "kit",
+    "museau": null,
+    "tag": "Petits chiens",
+    "price": 99.9,
+    "image": "",
+    "illustration": "kit",
+    "short": "Sac de transport souple, gourde inox, gamelle pliable et distributeur de sacs.",
+    "description": "Pour les petits chiens qui voyagent dans un sac, en train ou en cabine d'avion.",
+    "points": [
+      "Le sac de transport souple cabine.",
+      "La gourde inox avec bol en silicone.",
+      "La gamelle pliable.",
+      "Le distributeur de sacs."
+    ],
+    "sizes": [],
+    "optionLabel": ""
   }
 ];
 
 root.WOUF_CATEGORIES = {
   museliere: "Muselières",
+  accessoire: "Boire et manger",
   transport: "Transport",
-  accessoire: "Accessoires",
+  voiture: "Voiture",
   kit: "Kits"
+};
+
+root.WOUF_MUSEAUX = {
+  court: "Museau court",
+  moyen: "Museau moyen",
+  long: "Museau long"
 };
 
 /* Livraison : modifier ces deux valeurs selon vos tarifs réels. */

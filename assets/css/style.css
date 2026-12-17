@@ -124,7 +124,10 @@ p { margin: 0; }
 .tag { align-self: flex-start; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze); }
 
 /* Filtres */
-.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filters { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+.filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.filters__label { font-size: 0.95rem; font-weight: 600; color: var(--vert-foret); margin-right: 4px; }
+.filters__help { font-size: 0.95rem; }
 .chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--vert-foret); background: transparent; color: var(--vert-foret); font-weight: 500; font-size: 0.95rem; line-height: 1; font-family: inherit; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--vert-foret); color: var(--creme); }
 
