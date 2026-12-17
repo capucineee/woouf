@@ -159,3 +159,8 @@ window.WOUF_CATEGORIES = {
 
 /* Livraison : modifier ces deux valeurs selon vos tarifs réels. */
 window.WOUF_SHIPPING = { freeFrom: 49, price: 4.9 };
+
+/* Paiement.
+   mode "test" : commande simulée, aucun paiement réel (pour tester le parcours d'achat).
+   Pour encaisser pour de vrai, voir la section « Paiement » du README. */
+window.WOUF_CHECKOUT = { mode: "test" };

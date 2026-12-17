@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande — Wouf Voyage</title>
+<meta name="description" content="Finaliser votre commande Wouf Voyage.">
+<meta name="theme-color" content="#1F3329">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/products.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="panier">
+<a class="visually-hidden" href="#contenu">Aller au contenu</a>
+<div id="site-header"></div>
+<main id="contenu">
+<section class="wrap section">
+<div class="section-head"><span class="eyebrow">Commande</span><h1>Finaliser ma commande</h1></div>
+<p class="test-banner" style="margin-bottom:24px"><strong>Mode test :</strong> cette page simule un achat. Aucun paiement n'est effectué et aucune donnée n'est envoyée. N'indiquez pas vos vraies coordonnées bancaires.</p>
+<div id="checkout">
+<div class="checkout">
+<form class="checkout__form" id="checkout-form" novalidate>
+<fieldset class="fieldset"><legend>Vos coordonnées</legend>
+<div class="field"><label for="prenom">Prénom</label><input class="input" id="prenom" name="prenom" type="text" autocomplete="given-name" required></div>
+<div class="field"><label for="nom">Nom</label><input class="input" id="nom" name="nom" type="text" autocomplete="family-name" required></div>
+<div class="field field--full"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field field--full"><label for="tel">Téléphone (facultatif)</label><input class="input" id="tel" name="tel" type="tel" autocomplete="tel"></div>
+</fieldset>
+<fieldset class="fieldset"><legend>Adresse de livraison</legend>
+<div class="field field--full"><label for="adresse">Adresse</label><input class="input" id="adresse" name="adresse" type="text" autocomplete="street-address" required></div>
+<div class="field"><label for="cp">Code postal</label><input class="input" id="cp" name="cp" type="text" autocomplete="postal-code" required></div>
+<div class="field"><label for="ville">Ville</label><input class="input" id="ville" name="ville" type="text" autocomplete="address-level2" required></div>
+</fieldset>
+<fieldset class="fieldset"><legend>Paiement (simulation)</legend>
+<p class="muted" style="grid-column:1/-1">En mode test, la carte ci-dessous sert d'exemple. Choisissez le résultat à simuler.</p>
+<div class="test-card" aria-label="Carte de test"><span>Carte de test : 4242 4242 4242 4242</span><span>Exp. 12/34</span><span>CVC 123</span></div>
+<div class="actions" style="grid-column:1/-1">
+<button class="btn" type="button" id="pay-ok">Simuler un paiement réussi</button>
+<button class="btn btn--ghost" type="button" id="pay-ko">Simuler un refus</button>
+</div>
+<p class="form-msg" id="pay-msg" role="status" style="grid-column:1/-1"></p>
+</fieldset>
+</form>
+<aside class="cart__summary" aria-label="Récapitulatif"><h2 style="font-size:1.4rem">Récapitulatif</h2><div class="stack" style="gap:10px" id="checkout-summary"></div>
+<a href="panier.html" style="font-size:0.95rem">Modifier le panier</a></aside>
+</div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

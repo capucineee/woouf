@@ -12,6 +12,8 @@ Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est pub
 | `boutique.html` | Tous les produits, avec filtres par catégorie |
 | `produit.html?id=…` | Fiche produit (générée à partir du catalogue) |
 | `panier.html` | Panier (enregistré dans le navigateur du visiteur) |
+| `commande.html` | Commande : coordonnées, adresse, paiement (en mode test pour l'instant) |
+| `confirmation.html` | Confirmation de commande |
 | `engagements.html` | Nos engagements et le respect de l'animal |
 | `guide-des-tailles.html` | Comment mesurer le museau et tableaux des tailles |
 | `guides.html` | Voyager en train, en voiture et en avion |
@@ -31,11 +33,17 @@ Le site est fait en HTML, CSS et JavaScript, sans outil à installer. Il est pub
 - [ ] Compléter les mentions légales, les CGV, les délais et le transporteur de livraison.
 - [ ] Remplacer l'adresse `contact@exemple.fr` dans `assets/js/main.js`.
 - [ ] Ajouter les photos des produits.
-- [ ] Brancher le paiement : le bouton « Commander » affiche pour l'instant un message. Deux options simples :
-  - **Shopify** (recommandé pour démarrer) : reprendre ce design dans un thème Shopify, qui gère paiement, stocks et commandes ;
-  - **Stripe Payment Links** : créer un lien de paiement par produit et le relier au bouton.
+- [ ] Passer le paiement du mode test au mode réel (voir ci-dessous).
 - [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).
 - [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.
+
+## Paiement
+
+Le site est en **mode test** (`window.WOUF_CHECKOUT = { mode: "test" }` dans `assets/js/products.js`) : la page `commande.html` simule tout le parcours d'achat (coordonnées, paiement réussi ou refusé, confirmation) sans aucun paiement réel ni envoi de données. Un bandeau « Mode test » l'indique clairement aux visiteurs.
+
+Pour encaisser de vrais paiements, deux options :
+- **Shopify** (le plus simple pour démarrer) : reprendre ce design dans un thème Shopify, qui gère paiement, stocks, commandes et emails.
+- **Stripe Checkout** : nécessite une petite fonction serveur (Netlify, Vercel ou Cloudflare) qui crée la session de paiement, car GitHub Pages ne peut héberger que des pages statiques. Stripe propose aussi un mode test avec la carte 4242 4242 4242 4242.
 
 ## Voir le site en local
 

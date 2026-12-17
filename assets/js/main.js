@@ -284,8 +284,7 @@
       '<div class="row"><span>Sous-total</span><span>' + euros(subtotal) + "</span></div>" +
       '<div class="row"><span>Livraison</span><span>' + (shipping ? euros(shipping) : "Offerte") + "</span></div>" +
       '<div class="row row--total"><span>Total TTC</span><span>' + euros(subtotal + shipping) + "</span></div>" +
-      '<button class="btn" type="button" id="checkout">Commander</button>' +
-      '<p class="form-msg" id="checkout-msg" role="status"></p>' +
+      '<a class="btn" href="commande.html">Commander</a>' +
       '<p class="muted" style="font-size:0.85rem">Échange de taille gratuit · 30 jours pour changer d\'avis</p>' +
       "</aside></div>";
 
@@ -297,6 +296,8 @@
         if (line.qty < 1) all.splice(all.indexOf(line), 1);
         saveCart(all);
         renderCart();
+    renderCheckout();
+    renderConfirmation();
       });
     });
     el.querySelectorAll("[data-remove]").forEach(function (b) {
@@ -305,12 +306,95 @@
         all.splice(parseInt(b.getAttribute("data-remove"), 10), 1);
         saveCart(all);
         renderCart();
+    renderCheckout();
+    renderConfirmation();
       });
     });
-    /* Le paiement n'est pas encore branché : voir le README (Shopify ou Stripe). */
-    $("#checkout").addEventListener("click", function () {
-      $("#checkout-msg").textContent = "Le paiement en ligne arrive très bientôt. Inscrivez-vous à la newsletter pour être prévenu de l'ouverture.";
-    });
+  }
+
+
+  /* ---------- Totaux ---------- */
+  function totals(cart) {
+    var subtotal = cart.reduce(function (s, l) { return s + findProduct(l.id).price * l.qty; }, 0);
+    var shipping = subtotal >= SHIPPING.freeFrom ? 0 : SHIPPING.price;
+    return { subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
+  }
+  function summaryHtml(lines, t) {
+    return lines.map(function (l) {
+      return '<div class="row"><span>' + esc(l.name) + (l.size ? " · " + esc(l.size) : "") + " × " + l.qty + "</span><span>" + euros(l.price * l.qty) + "</span></div>";
+    }).join("") +
+      '<div class="row" style="border-top:1px solid var(--bordure);padding-top:12px"><span>Sous-total</span><span>' + euros(t.subtotal) + "</span></div>" +
+      '<div class="row"><span>Livraison</span><span>' + (t.shipping ? euros(t.shipping) : "Offerte") + "</span></div>" +
+      '<div class="row row--total"><span>Total TTC</span><span>' + euros(t.total) + "</span></div>";
+  }
+
+  /* ---------- Commande (mode test : aucun paiement réel) ---------- */
+  var ORDER_KEY = "wouf-last-order";
+  function renderCheckout() {
+    var el = $("#checkout");
+    if (!el) return;
+    var cart = getCart().filter(function (l) { return findProduct(l.id); });
+    if (!cart.length) {
+      el.innerHTML = '<div class="stack" style="align-items:flex-start"><p class="lead">Votre panier est vide.</p><a class="btn" href="boutique.html">Découvrir la boutique</a></div>';
+      return;
+    }
+    var lines = cart.map(function (l) { var p = findProduct(l.id); return { id: p.id, name: p.name, price: p.price, size: l.size, qty: l.qty }; });
+    var t = totals(cart);
+    $("#checkout-summary").innerHTML = summaryHtml(lines, t);
+
+    var form = $("#checkout-form");
+    var msg = $("#pay-msg");
+    function pay(success) {
+      if (!form.checkValidity()) {
+        msg.textContent = "Merci de compléter les champs obligatoires.";
+        msg.classList.add("form-msg--error");
+        var bad = form.querySelector(":invalid");
+        if (bad) bad.focus();
+        return;
+      }
+      if (!success) {
+        msg.textContent = "Paiement refusé par la banque (simulation). Aucun montant n'a été débité. Vous pouvez réessayer.";
+        msg.classList.add("form-msg--error");
+        return;
+      }
+      var data = new FormData(form);
+      var order = {
+        number: "WV-" + Date.now().toString().slice(-6),
+        date: new Date().toISOString(),
+        test: true,
+        firstName: data.get("prenom"),
+        email: data.get("email"),
+        address: [data.get("adresse"), data.get("cp") + " " + data.get("ville")].join(", "),
+        lines: lines,
+        totals: t
+      };
+      try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) { /* stockage indisponible */ }
+      saveCart([]);
+      location.href = "confirmation.html";
+    }
+    $("#pay-ok").addEventListener("click", function () { pay(true); });
+    $("#pay-ko").addEventListener("click", function () { pay(false); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); pay(true); });
+  }
+
+  function renderConfirmation() {
+    var el = $("#confirmation");
+    if (!el) return;
+    var order = null;
+    try { order = JSON.parse(localStorage.getItem(ORDER_KEY)); } catch (e) { order = null; }
+    if (!order) {
+      el.innerHTML = '<div class="stack" style="align-items:flex-start"><h1>Aucune commande récente</h1><a class="btn" href="boutique.html">Découvrir la boutique</a></div>';
+      return;
+    }
+    el.innerHTML =
+      '<div class="stack" style="max-width:720px">' +
+      '<span class="eyebrow">Commande ' + esc(order.number) + "</span>" +
+      "<h1>Merci " + esc(order.firstName) + ", votre commande est confirmée.</h1>" +
+      '<p class="lead">Un email de confirmation sera envoyé à ' + esc(order.email) + ". Livraison à : " + esc(order.address) + ".</p>" +
+      (order.test ? '<p class="test-banner">Commande de test : aucun paiement n\'a été effectué et aucun email n\'est réellement envoyé.</p>' : "") +
+      '<div class="cart__summary" style="flex:none">' + summaryHtml(order.lines, order.totals) + "</div>" +
+      '<div class="actions"><a class="btn" href="boutique.html">Continuer mes achats</a><a class="btn btn--ghost" href="guides.html">Préparer le voyage</a></div>' +
+      "</div>";
   }
 
   /* ---------- Newsletter ---------- */
@@ -339,6 +423,8 @@
     renderShop();
     renderProduct();
     renderCart();
+    renderCheckout();
+    renderConfirmation();
     bindNewsletter();
   });
 })();
