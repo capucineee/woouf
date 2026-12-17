@@ -197,13 +197,15 @@ root.WOUF_PRODUCTS = [
     "museau": null,
     "tag": "Essentiel",
     "price": 12.9,
-    "image": "",
+    "image": "assets/img/produits/gamelle-pliable-1.jpg",
+    "images": ["assets/img/produits/gamelle-pliable-1.jpg", "assets/img/produits/gamelle-pliable-2.jpg"],
     "illustration": "bowl",
     "short": "Se replie à plat dans la poche. Pour l'eau et les croquettes, partout.",
     "description": "Une gamelle en silicone qui se replie à plat et se glisse dans une poche ou un sac.",
     "points": [
       "Se replie à plat.",
       "Silicone.",
+      "Mousqueton pour l'accrocher au sac ou à la laisse.",
       "Deux contenances : 350 ml ou 1 L."
     ],
     "sizes": [
