@@ -2,7 +2,7 @@
    Source : wouf-voyage-sourcing-aliexpress.xlsx (prix de vente conseillés).
    Pour ajouter ou modifier un produit, il suffit d'éditer ce tableau.
    - id : identifiant unique (utilisé dans l'adresse produit.html?id=...)
-   - category : museliere, accessoire, transport, voiture ou kit
+   - category : museliere, accessoire, voiture ou kit
    - museau : court, moyen ou long pour les muselières (null sinon)
    - price : prix en euros TTC
    - image : photo principale (dossier assets/img/produits/).
@@ -231,25 +231,6 @@ root.WOUF_PRODUCTS = [
     "optionLabel": ""
   },
   {
-    "id": "sac-transport-cabine",
-    "name": "Sac de transport souple cabine",
-    "category": "transport",
-    "museau": null,
-    "tag": "Petits chiens",
-    "price": 79.9,
-    "image": "",
-    "illustration": "bag",
-    "short": "Un sac souple et aéré pour les petits chiens, en train, en avion ou en voiture. 43 × 28 × 28 cm.",
-    "description": "Un sac de transport souple et aéré pour les petits chiens. Il mesure 43 × 28 × 28 cm : les transporteurs fixent leurs propres limites de taille (par exemple 45 × 30 × 25 cm dans de nombreux trains), alors vérifiez-les avant de partir.",
-    "points": [
-      "Dimensions : 43 × 28 × 28 cm.",
-      "Souple et aéré.",
-      "Pour les petits chiens."
-    ],
-    "sizes": [],
-    "optionLabel": ""
-  },
-  {
     "id": "housse-banquette-hamac",
     "name": "Housse de banquette hamac",
     "category": "voiture",
@@ -347,33 +328,12 @@ root.WOUF_PRODUCTS = [
       "Taille 8"
     ],
     "optionLabel": "Taille de la muselière"
-  },
-  {
-    "id": "kit-train-cabine",
-    "name": "Kit train et cabine",
-    "category": "kit",
-    "museau": null,
-    "tag": "Petits chiens",
-    "price": 114.9,
-    "image": "",
-    "illustration": "kit",
-    "short": "Sac de transport souple, gourde inox, gamelle pliable et distributeur de sacs.",
-    "description": "Pour les petits chiens qui voyagent dans un sac, en train ou en cabine d'avion.",
-    "points": [
-      "Le sac de transport souple cabine.",
-      "La gourde inox avec bol en silicone.",
-      "La gamelle pliable.",
-      "Le distributeur de sacs."
-    ],
-    "sizes": [],
-    "optionLabel": ""
   }
 ];
 
 root.WOUF_CATEGORIES = {
   museliere: "Muselières",
   accessoire: "Boire et manger",
-  transport: "Transport",
   voiture: "Voiture",
   kit: "Kits"
 };

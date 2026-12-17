@@ -32,7 +32,7 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 - [ ] Remplir les tableaux de tailles (`guide-des-tailles.html`) avec les mesures réelles des fournisseurs.
 - [ ] Compléter les mentions légales, les CGV, les délais et le transporteur de livraison.
 - [ ] Remplacer l'adresse `contact@exemple.fr` dans `assets/js/main.js`.
-- [ ] Ajouter les photos manquantes (sac de transport, gamelle, distributeur de sacs, kit train et cabine).
+- [ ] Ajouter les photos manquantes (gamelle, distributeur de sacs).
 - [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
 - [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).
 - [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.

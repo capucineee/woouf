@@ -130,7 +130,7 @@
       footer.outerHTML =
         '<footer class="footer"><div class="wrap footer__inner">' +
         '<div class="footer__col footer__col--brand"><img src="assets/img/logo.svg" alt="Wouf Voyage" width="140" height="38" style="filter: brightness(0) invert(0.95)"><p>Des accessoires de voyage pensés pour le bien-être de votre chien.</p></div>' +
-        '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=transport">Transport</a><a href="boutique.html?cat=accessoire">Boire et manger</a><a href="boutique.html?cat=voiture">Voiture</a><a href="boutique.html?cat=kit">Kits</a></div>' +
+        '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=accessoire">Boire et manger</a><a href="boutique.html?cat=voiture">Voiture</a><a href="boutique.html?cat=kit">Kits</a></div>' +
         '<div class="footer__col"><strong>Aide</strong><a href="guide-des-tailles.html">Guide des tailles</a><a href="livraison-retours.html">Livraison et retours</a><a href="guides.html">Guides de voyage</a><a href="mailto:contact@exemple.fr">Contact</a></div>' +
         '<div class="footer__col"><strong>La marque</strong><a href="engagements.html">Nos engagements</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">CGV</a></div>' +
         '</div><div class="wrap footer__legal">© ' + new Date().getFullYear() + " Wouf Voyage</div></footer>";
@@ -172,7 +172,7 @@
     var el = $("[data-hero-illus]");
     if (!el) return;
     el.innerHTML = '<div><img src="assets/img/logo.svg" alt="" width="260" height="70"></div>' +
-      ["museliere-panier-reglable", "sac-transport-cabine"].map(function (id) {
+      ["museliere-panier-reglable", "bouteille-voyage-bol-integre"].map(function (id) {
         return "<div>" + illustration(findProduct(id), 170) + "</div>";
       }).join("");
   }
