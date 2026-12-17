@@ -17,6 +17,8 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 | `engagements.html` | Nos engagements et le respect de l'animal |
 | `guide-des-tailles.html` | Comment mesurer le museau et tableaux des tailles |
 | `guides.html` | Voyager en train, en voiture et en avion |
+| `blog.html` | Le blog : liste des articles |
+| `blog-….html` | Un article du blog (5 articles pour commencer) |
 | `livraison-retours.html` | Livraison, échange de taille, retours |
 | `mentions-legales.html` | Mentions légales et CGV (à compléter) |
 
