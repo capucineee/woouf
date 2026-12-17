@@ -128,6 +128,7 @@
     var header = $("#site-header");
     if (header) {
       header.outerHTML =
+        '<div class="topbar">Livraison offerte dès ' + SHIPPING.freeFrom + " € · Échange de taille gratuit · Retours 30 jours</div>" +
         '<header class="header"><div class="wrap header__inner">' +
         '<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="Wouf Voyage, accueil" width="141" height="38"><span aria-hidden="true">VOYAGE</span></a>' +
         '<div class="header__actions">' + cartLink("cart-link--mobile") +

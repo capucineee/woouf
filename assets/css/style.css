@@ -320,3 +320,4 @@ h3 { font-size: 1.4rem; }
 .panel, .notice, .newsletter, .cart__summary, .fieldset, .article__cover, .table-wrap, .line, .hero-figure img, .founder img { border-radius: 2px; }
 .input, select.input, .fieldset .input, .newsletter .input { border-radius: 2px; }
 .panel h3, .notice strong { font-family: var(--serif); font-weight: 400; }
+.topbar { letter-spacing: 0.04em; }
