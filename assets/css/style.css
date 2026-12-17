@@ -280,7 +280,8 @@ h3 { font-size: 1.4rem; }
 .eyebrow { letter-spacing: 0.2em; font-weight: 500; }
 
 /* Accueil : une seule photo, légendée */
-.hero { align-items: flex-end; padding-top: 72px; padding-bottom: 88px; }
+.hero { align-items: center; padding-top: 56px; padding-bottom: 72px; }
+.hero .actions { align-items: center; gap: 14px 28px; }
 .hero__visual { flex: 1 1 400px; }
 .hero-figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .hero-figure img { width: 100%; height: clamp(380px, 46vw, 580px); object-fit: cover; object-position: 40% 45%; display: block; }
