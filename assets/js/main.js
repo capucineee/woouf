@@ -168,15 +168,6 @@
   }
 
   /* ---------- Accueil : illustration en attendant une photo ---------- */
-  function renderHeroIllus() {
-    var el = $("[data-hero-illus]");
-    if (!el) return;
-    el.innerHTML = '<div><img src="assets/img/logo.svg" alt="" width="260" height="70"></div>' +
-      ["museliere-panier-reglable", "bouteille-voyage-bol-integre"].map(function (id) {
-        return "<div>" + illustration(findProduct(id), 170) + "</div>";
-      }).join("");
-  }
-
   /* ---------- Boutique ---------- */
   function renderShop() {
     var grid = $("#shop-grid");
@@ -509,7 +500,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderLayout();
     renderFeatured();
-    renderHeroIllus();
     renderShop();
     renderProduct();
     renderCart();
