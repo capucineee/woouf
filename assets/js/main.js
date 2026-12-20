@@ -398,7 +398,8 @@
       '<div class="progress" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
       '<div class="row"><span>Sous-total</span><span>' + euros(subtotal) + "</span></div>" +
       '<div class="row"><span>Livraison</span><span>' + (shipping ? euros(shipping) : "Offerte") + "</span></div>" +
-      '<div class="row row--total"><span>Total TTC</span><span>' + euros(subtotal + shipping) + "</span></div>" +
+      '<div class="row row--total"><span>Total</span><span>' + euros(subtotal + shipping) + "</span></div>" +
+      '<p class="muted" style="font-size:0.8rem;margin:0">TVA non applicable, art. 293 B du CGI</p>' +
       (CHECKOUT.mode === "stripe"
         ? '<button class="btn" type="button" id="checkout-btn">Commander avec obligation de paiement</button><p class="form-msg" id="checkout-msg" role="status"></p>'
         : '<a class="btn" href="commande.html">Commander</a>') +
@@ -471,7 +472,7 @@
     }).join("") +
       '<div class="row" style="border-top:1px solid var(--bordure);padding-top:12px"><span>Sous-total</span><span>' + euros(t.subtotal) + "</span></div>" +
       '<div class="row"><span>Livraison</span><span>' + (t.shipping ? euros(t.shipping) : "Offerte") + "</span></div>" +
-      '<div class="row row--total"><span>Total TTC</span><span>' + euros(t.total) + "</span></div>";
+      '<div class="row row--total"><span>Total</span><span>' + euros(t.total) + "</span></div>";
   }
 
   /* ---------- Commande (mode test : aucun paiement réel) ---------- */
