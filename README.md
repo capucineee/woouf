@@ -37,7 +37,6 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 - [ ] Brancher un envoi d'emails (confirmation de commande, accusé de rétractation par email).
 - [ ] Remplacer l'adresse `contact@veyliria.com` dans `assets/js/main.js`.
 - [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
-- [ ] Brancher la newsletter sur un outil d'emailing (Brevo, Klaviyo, Mailchimp…).
 - [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.
 
 ## Paiement avec Stripe (mode test)
@@ -85,6 +84,26 @@ Pour l'activer, ajoutez sur Railway, dans **Variables** :
 
 Ces valeurs ne sont jamais écrites dans le code. La session dure 8 heures. Après 5 essais ratés, la connexion est bloquée 15 minutes. Changer `ADMIN_CODE` déconnecte toutes les sessions ouvertes.
 La page /admin ne fonctionne qu'avec le serveur Node (Railway), pas sur Netlify.
+
+## Emails (Brevo)
+
+Le site envoie trois emails : la confirmation de commande au client (avec copie à la boutique), et l'accusé de réception d'une rétractation (avec copie à la boutique). Ils partent via [Brevo](https://www.brevo.com) (offre gratuite : 300 emails par jour).
+
+1. Créez un compte Brevo, puis validez l'adresse d'expédition (ou mieux, le domaine) dans **Expéditeurs, domaines et IP dédiées**.
+2. Créez une clé API dans **SMTP et API**, onglet **Clés API**.
+3. Ajoutez sur Railway, dans **Variables** :
+
+| Variable | Valeur |
+|---|---|
+| `BREVO_API_KEY` | la clé API Brevo (`xkeysib-…`) |
+| `MAIL_FROM` | facultatif : adresse d'expédition validée (par défaut `contact@veyliria.com`) |
+| `SHOP_EMAIL` | facultatif : adresse qui reçoit les copies (par défaut `MAIL_FROM`) |
+
+Sans `BREVO_API_KEY`, rien n'est envoyé et le site fonctionne normalement. L'email de commande part quand le client arrive sur la page de confirmation après le paiement ; activez aussi les reçus Stripe (Paramètres, Emails clients) en complément.
+
+## Adresse du site (référencement)
+
+Les balises de partage (Open Graph) et l'adresse canonique utilisent `SITE_URL` dans le générateur, aujourd'hui `https://woouf-production.up.railway.app`. Quand le domaine définitif est branché, il faut régénérer les pages avec la nouvelle adresse et mettre à jour `robots.txt` et `sitemap.xml`.
 
 ## Voir le site en local
 

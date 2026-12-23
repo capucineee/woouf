@@ -37,8 +37,12 @@
     "dispenser": '<rect x="70" y="50" width="60" height="80" rx="24" fill="none" stroke="' + G + '" stroke-width="5"/><path d="M100 50 V34" stroke="' + G + '" stroke-width="5"/><circle cx="100" cy="28" r="8" fill="none" stroke="' + O + '" stroke-width="5"/><path d="M100 130 C100 146 120 146 128 140" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/><path d="M82 72 H118 M82 90 H118 M82 108 H118" stroke="' + G + '" stroke-width="3"/>',
     "kit": '<rect x="34" y="62" width="132" height="76" rx="8" fill="none" stroke="' + G + '" stroke-width="5"/><path d="M34 84 H166 M100 62 V138" stroke="' + G + '" stroke-width="3"/><path d="M100 62 C84 34 62 40 72 56 M100 62 C116 34 138 40 128 56" fill="none" stroke="' + O + '" stroke-width="5" stroke-linecap="round"/>'
   };
+  // Versions allégées des photos produit : "carte" (640 px) pour les listes, "mini" (200 px) pour les vignettes.
+  function sized(src, kind) {
+    return /^assets\/img\/produits\/[^/]+\.jpg$/.test(src) ? src.replace("assets/img/", "assets/img/" + kind + "/") : src;
+  }
   function illustration(p, size) {
-    if (p.image) return '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">';
+    if (p.image) return '<img src="' + esc(sized(p.image, "carte")) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">';
     var s = size || 200;
     return '<svg width="' + s + '" height="' + Math.round(s * 0.8) + '" viewBox="0 0 200 160" role="img" aria-label="' + esc(p.name) + '">' + (ILLUS[p.illustration] || ILLUS.kit) + "</svg>";
   }
@@ -260,6 +264,18 @@
       return;
     }
     document.title = p.name + " — Wouf Voyage";
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && p.short) metaDesc.setAttribute("content", p.short);
+    // Données structurées pour Google (prix, disponibilité).
+    var ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description || p.short || "",
+      image: (p.images || [p.image]).filter(Boolean).map(function (src) { return new URL(src, location.href).href; }),
+      brand: { "@type": "Brand", name: "Wouf Voyage" }, sku: p.id,
+      offers: { "@type": "Offer", priceCurrency: "EUR", price: p.price.toFixed(2), availability: "https://schema.org/InStock", url: location.href }
+    });
+    document.head.appendChild(ld);
     var isMuzzle = p.category === "museliere" || /muselière/i.test(p.optionLabel || "");
     var sizeField = p.sizes.length
       ? '<div class="field"><label for="size">' + esc(p.optionLabel || "Option") + '</label><select class="input" id="size" required><option value="">Choisir…</option>' +
@@ -294,7 +310,7 @@
       '<div class="product"><div class="product__visual"><div class="visual visual--square visual--product" id="main-visual">' + illustration(p, 320) + "</div>" +
       (p.images && p.images.length > 1
         ? '<div class="thumbs" role="group" aria-label="Photos du produit">' + p.images.map(function (src, i) {
-            return '<button type="button" class="thumb" data-src="' + esc(src) + '" aria-label="Photo ' + (i + 1) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
+            return '<button type="button" class="thumb" data-src="' + esc(src) + '" aria-label="Photo ' + (i + 1) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(sized(src, "mini")) + '" alt="" loading="lazy" decoding="async"></button>';
           }).join("") + "</div>"
         : "") +
       "</div>" +
@@ -565,25 +581,6 @@
       "</div>";
   }
 
-  /* ---------- Newsletter ---------- */
-  function bindNewsletter() {
-    document.querySelectorAll("form[data-newsletter]").forEach(function (f) {
-      f.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var input = f.querySelector("input[type=email]");
-        var msg = f.querySelector(".form-msg");
-        if (!input.value || !input.checkValidity()) {
-          msg.textContent = "Merci d'indiquer une adresse email valide.";
-          input.focus();
-          return;
-        }
-        /* À brancher sur votre outil d'emailing (Klaviyo, Brevo, Mailchimp…). */
-        msg.textContent = "Merci ! Vous recevrez bientôt nos conseils de voyage.";
-        f.reset();
-      });
-    });
-  }
-
   /* ---------- Rétractation en ligne ---------- */
   function bindRetractation() {
     var form = $("#retract-form");
@@ -618,6 +615,7 @@
           confirmBox.hidden = true; done.hidden = false;
           done.innerHTML = "<h2>Accusé de réception</h2><div class=\"legal__box\"><p>Nous avons bien reçu votre rétractation" + (d.already ? " (déjà enregistrée)" : "") + ".</p>" +
             "<p><strong>Commande :</strong> " + esc(d.number) + "<br><strong>Articles :</strong> " + esc(d.items) + "<br><strong>Reçue le :</strong> " + esc(when) + "</p>" +
+            (d.emailed ? "<p>Une copie de cet accusé vient de vous être envoyée par email.</p>" : "") +
             "<p>Renvoyez les produits dans les 14 jours. Nous vous indiquons l'adresse de retour par email et vous remboursons sous 14 jours.</p></div>" +
             "<div class=\"actions\"><button class=\"btn btn--ghost\" type=\"button\" onclick=\"window.print()\">Imprimer ou enregistrer en PDF</button></div>";
           done.focus();
@@ -634,7 +632,6 @@
     renderCart();
     renderCheckout();
     renderConfirmation();
-    bindNewsletter();
     bindRetractation();
   });
 })();
