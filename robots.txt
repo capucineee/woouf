@@ -5,4 +5,4 @@ Disallow: /panier.html
 Disallow: /commande.html
 Disallow: /confirmation.html
 
-Sitemap: https://woouf-production.up.railway.app/sitemap.xml
+Sitemap: https://wooufvoyage.veyliria.fr/sitemap.xml

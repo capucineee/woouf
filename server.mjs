@@ -60,8 +60,9 @@ const server = http.createServer(async (req, res) => {
       const chunks = [];
       for await (const c of req) chunks.push(c);
       const body = chunks.length ? Buffer.concat(chunks) : undefined;
-      const proto = req.headers["x-forwarded-proto"] || "http";
-      const request = new Request(`${proto}://${req.headers.host}${req.url}`, {
+      const proto = String(req.headers["x-forwarded-proto"] || "http").split(",")[0].trim();
+      const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+      const request = new Request(`${proto}://${host}${req.url}`, {
         method: req.method,
         headers: req.headers,
         body: req.method === "GET" || req.method === "HEAD" ? undefined : body,

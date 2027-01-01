@@ -284,9 +284,9 @@
       : "";
     var colors = p.colors || [];
     function swatches(name, list, legend) {
-      return '<fieldset class="field swatches"><legend>' + esc(legend) + ' : <span data-color-name="' + esc(name) + '">' + (list.length === 1 ? esc(list[0].name) : "à choisir") + "</span></legend><div class=\"swatches__row\">" +
-        list.map(function (c) {
-          return '<label class="swatch" title="' + esc(c.name) + '"><input type="radio" name="' + esc(name) + '" value="' + esc(c.name) + '"' + (list.length === 1 ? " checked" : "") + '><span style="background:' + esc(c.hex) + '"></span><span class="sr-only">' + esc(c.name) + "</span></label>";
+      return '<fieldset class="field swatches"><legend>' + esc(legend) + ' : <span data-color-name="' + esc(name) + '">' + esc(list[0].name) + "</span></legend><div class=\"swatches__row\">" +
+        list.map(function (c, i) {
+          return '<label class="swatch" title="' + esc(c.name) + '"><input type="radio" name="' + esc(name) + '" value="' + esc(c.name) + '"' + (i === 0 ? " checked" : "") + '><span style="background:' + esc(c.hex) + '"></span><span class="sr-only">' + esc(c.name) + "</span></label>";
         }).join("") + "</div></fieldset>";
     }
     var colorField = colors.length ? swatches("color", colors, "Couleur") : "";
@@ -348,17 +348,22 @@
         qty.value = v;
       });
     });
+    function addMsg(text, isError) {
+      var m = $("#add-msg");
+      m.textContent = text;
+      m.classList.toggle("form-msg--error", !!isError);
+    }
     $("#add").addEventListener("click", function () {
       var size = $("#size") ? $("#size").value : "";
       if (p.sizes.length && !size) {
-        $("#add-msg").textContent = "Choisissez d'abord une option.";
+        addMsg("Choisissez d'abord " + (p.optionLabel ? "la " + p.optionLabel.toLowerCase() : "une option") + ".", true);
         $("#size").focus();
         return;
       }
       var picked = el.querySelector('input[name="color"]:checked');
       var color = picked ? picked.value : "";
       if (colors.length && !color) {
-        $("#add-msg").textContent = "Choisissez d'abord une couleur.";
+        addMsg("Choisissez d'abord une couleur.", true);
         return;
       }
       var options = {};
@@ -372,12 +377,12 @@
           v = el.querySelector('[data-choice="' + c.key + '"]').value;
         }
         if (!v) {
-          $("#add-msg").textContent = "Choisissez " + (c.colors ? "la couleur" : "la " + c.label.toLowerCase()) + " : " + c.group + ".";
+          addMsg("Choisissez " + (c.colors ? "la couleur" : "la " + c.label.toLowerCase()) + " : " + c.group + ".", true);
           return;
         }
         options[c.key] = v;
       }
-      $("#add-msg").textContent = "";
+      addMsg("", false);
       addToCart(p.id, size, Math.min(20, Math.max(1, parseInt(qty.value, 10) || 1)), color, options);
     });
   }

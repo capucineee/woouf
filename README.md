@@ -110,7 +110,7 @@ En mode test, Stripe n'envoie pas ses propres reçus : seul l'email du site (Bre
 
 ## Adresse du site (référencement)
 
-Les balises de partage (Open Graph) et l'adresse canonique utilisent `SITE_URL` dans le générateur, aujourd'hui `https://woouf-production.up.railway.app`. Quand le domaine définitif est branché, il faut régénérer les pages avec la nouvelle adresse et mettre à jour `robots.txt` et `sitemap.xml`.
+Les balises de partage (Open Graph) et l'adresse canonique utilisent `SITE_URL` dans le générateur, aujourd'hui `https://wooufvoyage.veyliria.fr`. Si le domaine change, il faut régénérer les pages et mettre à jour `robots.txt` et `sitemap.xml`. Le retour après paiement et les liens des emails utilisent l'adresse par laquelle le client est arrivé, sauf si la variable Railway `URL` (ou `SITE_URL`) est définie : elle doit alors contenir l'adresse exacte.
 
 ## Voir le site en local
 
