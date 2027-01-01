@@ -132,6 +132,50 @@
       }).join("") + "</tbody></table></div>";
   }
 
+  // Visites : mesure sans cookie, 30 derniers jours.
+  var PAGE_NAMES = { "/index.html": "Accueil", "/boutique.html": "Boutique", "/panier.html": "Panier", "/blog.html": "Blog", "/guides.html": "Guides de voyage",
+    "/guide-des-tailles.html": "Guide des tailles", "/engagements.html": "Nos engagements", "/livraison-retours.html": "Livraison et retours",
+    "/mentions-legales.html": "Mentions légales et CGV", "/confirmation.html": "Confirmation de commande", "/retractation.html": "Rétractation" };
+  function pageName(p) {
+    if (PAGE_NAMES[p]) return PAGE_NAMES[p];
+    var m = p.match(/^\/produit\.html\?id=(.+)$/);
+    if (m) {
+      var prod = (window.WOUF_PRODUCTS || []).filter(function (x) { return x.id === m[1]; })[0];
+      return "Produit : " + (prod ? prod.name : m[1]);
+    }
+    if (p.indexOf("/blog-") === 0) return "Article : " + p.slice(6, -5).replace(/-/g, " ");
+    return p;
+  }
+  function loadVisits() {
+    $("#visits").innerHTML = '<p class="muted">Chargement…</p>';
+    api("/api/admin/stats").then(function (d) {
+      if (d._status === 401) return showLogin();
+      var max = Math.max.apply(null, d.days.map(function (x) { return x.views; }).concat([1]));
+      var tile = function (label, v, sub) { return '<div class="stat"><span>' + label + "</span><strong>" + v + "</strong>" + (sub ? '<span class="muted">' + sub + "</span>" : "") + "</div>"; };
+      var list = function (title, rows, name, col) {
+        return '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>' + title + '</th><th class="num">' + (col || "Vues") + '</th></tr></thead><tbody>' +
+          (rows.length ? rows.map(function (r) { return "<tr><td>" + esc(name ? name(r.name) : r.name) + '</td><td class="num">' + r.count + "</td></tr>"; }).join("") : '<tr><td colspan="2" class="muted">Pas encore de données.</td></tr>') +
+          "</tbody></table></div>";
+      };
+      $("#visits").innerHTML =
+        (d.persistent ? "" : '<div class="admin-note admin-note--warn">Les visites sont comptées, mais elles repartent à zéro à chaque mise à jour du site : ajoutez un volume sur Railway pour les conserver (voir le README).</div>') +
+        '<div class="admin__stats">' +
+        tile("Visiteurs aujourd'hui", d.today.visitors, d.today.views + " pages vues") +
+        tile("Visiteurs sur 7 jours", d.last7.visitors, d.last7.views + " pages vues") +
+        tile("Visiteurs sur 30 jours", d.last30.visitors, d.last30.views + " pages vues") +
+        tile("Depuis le début", d.total.visitors, "depuis le " + esc(new Date(d.since + "T12:00:00").toLocaleDateString("fr-FR"))) +
+        "</div>" +
+        '<h2 class="admin-h2">Pages vues par jour (30 derniers jours)</h2><div class="visits-chart" role="img" aria-label="Pages vues par jour">' +
+        d.days.map(function (x) {
+          var label = new Date(x.day + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+          return '<div class="visits-chart__col" title="' + esc(label) + " : " + x.visitors + " visiteurs, " + x.views + ' pages vues"><span style="height:' + Math.round((x.views / max) * 100) + '%"></span><small>' + esc(label.split(" ")[0]) + "</small></div>";
+        }).join("") + "</div>" +
+        '<div class="visits-grid"><div><h2 class="admin-h2">D\'où viennent les visiteurs</h2>' + list("Provenance", d.sources, null, "Arrivées") + "</div>" +
+        '<div><h2 class="admin-h2">Pages les plus vues</h2>' + list("Page", d.pages, pageName) + "</div></div>" +
+        '<p class="muted" style="margin-top:16px">Mesure sans cookie : un visiteur est compté une fois par jour, aucune adresse IP n\'est conservée. Vos propres visites ne sont pas comptées quand vous êtes connectée à l\'admin. Pour suivre une campagne, ajoutez ?utm_source=instagram (ou tiktok, youtube…) à vos liens.</p>';
+    });
+  }
+
   var CATS = { museliere: "Muselières", accessoire: "Boire et manger", voiture: "Voiture", kit: "Kits" };
   function loadProducts() {
     api("/api/admin/products").then(function (d) {
@@ -168,6 +212,8 @@
         $("#tab-orders").hidden = t !== "orders";
         $("#tab-products").hidden = t !== "products";
         $("#tab-sales").hidden = t !== "sales";
+        $("#tab-visits").hidden = t !== "visits";
+        if (t === "visits") loadVisits();
       });
     });
     api("/api/admin/me").then(function (d) { if (d.ok) showDash(); else showLogin(); });

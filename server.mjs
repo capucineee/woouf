@@ -6,7 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import checkout from "./lib/checkout.mjs";
 import session from "./lib/session.mjs";
-import admin from "./lib/admin.mjs";
+import admin, { isAdmin } from "./lib/admin.mjs";
+import { recordVisit } from "./lib/stats.mjs";
 import retractation from "./lib/retractation.mjs";
 import webhook from "./lib/webhook.mjs";
 
@@ -78,7 +79,14 @@ const server = http.createServer(async (req, res) => {
     }
     const file = publicPath(url.pathname);
     if (!file) return sendFile(res, path.join(ROOT, "404.html"), 404);
-    await sendFile(res, file).catch(() => sendFile(res, path.join(ROOT, "404.html"), 404));
+    const ok = await sendFile(res, file).then(() => true, () => sendFile(res, path.join(ROOT, "404.html"), 404).then(() => false));
+    // Mesure d'audience sans cookie : pages HTML uniquement, hors robots et hors visites de l'admin connectée.
+    if (ok && req.method === "GET" && file.endsWith(".html") && !file.endsWith("404.html")) {
+      const asRequest = { headers: { get: (n) => req.headers[n.toLowerCase()] || null } };
+      if (!isAdmin(asRequest)) {
+        recordVisit({ url, headers: req.headers, ip: String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "") });
+      }
+    }
   } catch (err) {
     console.error(err);
     if (!res.headersSent) res.writeHead(500);

@@ -34,3 +34,10 @@
 .admin-note { background: var(--vert-clair); color: var(--vert-foret); padding: 12px 16px; border-radius: 2px; margin-bottom: 16px; font-size: .92rem; }
 .admin-note--warn { background: #FFF4DF; color: #6B4A12; }
 .admin-table .btn--small { margin-top: 6px; }
+.admin-h2 { font-size: 1.1rem; margin: 28px 0 12px; }
+.visits-chart { display: flex; align-items: flex-end; gap: 4px; height: 180px; background: #fff; padding: 16px 12px 28px; box-shadow: inset 0 0 0 1px var(--bordure); }
+.visits-chart__col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+.visits-chart__col span { display: block; width: 100%; min-height: 2px; background: var(--vert-foret); border-radius: 2px 2px 0 0; }
+.visits-chart__col small { position: absolute; bottom: -20px; font-size: .68rem; color: var(--texte); }
+.visits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.visits-grid .admin-table { min-width: 0; }

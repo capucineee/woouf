@@ -108,6 +108,12 @@ L'email de commande part quand le client revient sur la page de confirmation. Po
 
 En mode test, Stripe n'envoie pas ses propres reçus : seul l'email du site (Brevo) part.
 
+## Visites (onglet « Visites » de /admin)
+
+Le site compte lui-même ses visites, sans cookie ni bandeau : pages vues, visiteurs par jour (empreinte anonyme renouvelée chaque jour, aucune IP enregistrée), provenance (Instagram, TikTok, Google… ou `?utm_source=` dans vos liens) et pages les plus vues. Les robots et vos propres visites quand vous êtes connectée à l'admin ne sont pas comptés.
+
+Les chiffres sont enregistrés dans `visites.json`. **Sur Railway, ajoutez un volume pour qu'ils survivent aux mises à jour** : dans le projet, clic droit sur le service woouf, puis **Attach volume**, chemin de montage `/data`. Railway fournit alors `RAILWAY_VOLUME_MOUNT_PATH`, que le site utilise automatiquement (ou forcez un dossier avec `STATS_DIR`). Sans volume, un avertissement s'affiche dans l'onglet et les chiffres repartent à zéro à chaque déploiement.
+
 ## Adresse du site (référencement)
 
 Les balises de partage (Open Graph) et l'adresse canonique utilisent `SITE_URL` dans le générateur, aujourd'hui `https://wooufvoyage.veyliria.fr`. Si le domaine change, il faut régénérer les pages et mettre à jour `robots.txt` et `sitemap.xml`. Le retour après paiement et les liens des emails utilisent l'adresse par laquelle le client est arrivé, sauf si la variable Railway `URL` (ou `SITE_URL`) est définie : elle doit alors contenir l'adresse exacte.
