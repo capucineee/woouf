@@ -31,3 +31,6 @@
 .admin__login .input { flex: none; width: 100%; min-height: 48px; }
 .admin__h2 { font-size: 1.6rem; margin: 8px 0 14px; } .admin__h2 + .admin-table-wrap { margin-bottom: 36px; }
 .pill--retract { background: #F6E1DB; color: #7A2E1C; margin-top: 4px; }
+.admin-note { background: var(--vert-clair); color: var(--vert-foret); padding: 12px 16px; border-radius: 2px; margin-bottom: 16px; font-size: .92rem; }
+.admin-note--warn { background: #FFF4DF; color: #6B4A12; }
+.admin-table .btn--small { margin-top: 6px; }

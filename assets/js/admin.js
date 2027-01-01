@@ -28,6 +28,28 @@
     $("#logout").hidden = false;
     loadOrders();
     loadProducts();
+    loadMailStatus();
+  }
+
+  // État des emails : Brevo configuré ou non, bouton d'email de test.
+  function loadMailStatus() {
+    api("/api/admin/me").then(function (d) {
+      var m = d.mail || {};
+      var box = $("#mail-status");
+      box.innerHTML = m.configured
+        ? '<div class="admin-note">Emails actifs : envoyés depuis <strong>' + esc(m.from) + "</strong>, copies à " + esc(m.shop) + "." +
+          (d.webhook ? "" : " Webhook Stripe non configuré : l'email part quand le client revient sur la page de confirmation.") +
+          ' <button class="btn btn--small btn--ghost" type="button" id="test-mail">Envoyer un email de test</button> <span id="test-mail-msg"></span></div>'
+        : '<div class="admin-note admin-note--warn">Les emails de commande ne partent pas : ajoutez la variable <strong>BREVO_API_KEY</strong> dans Railway (voir le README).</div>';
+      var b = $("#test-mail");
+      if (b) b.addEventListener("click", function () {
+        b.disabled = true; $("#test-mail-msg").textContent = "Envoi…";
+        api("/api/admin/test-mail", { method: "POST" }).then(function (r) {
+          b.disabled = false;
+          $("#test-mail-msg").textContent = r.ok ? "Envoyé à " + m.shop + ", vérifiez votre boîte (et les spams)." : (r.error || "Échec de l'envoi.");
+        });
+      });
+    });
   }
 
   function loadOrders() {
@@ -56,6 +78,7 @@
         list.map(function (o) {
           return "<tr><td><strong>" + esc(o.number) + "</strong><br><span class=\"muted\">" + esc(date(o.created)) + "</span><br>" +
             (o.test ? '<span class="pill pill--test">Test</span> ' : "") + (o.paid ? '<span class="pill">Payée</span>' : '<span class="pill pill--test">Non payée</span>') +
+            (o.paid ? '<br><span class="muted">' + (o.mailSent ? "Email envoyé le " + esc(date(new Date(o.mailSent).getTime())) : "Email non envoyé") + '</span><br><button class="btn btn--small btn--ghost" type="button" data-resend="' + esc(o.number) + '">' + (o.mailSent ? "Renvoyer l'email" : "Envoyer l'email") + "</button>" : "") +
             (o.retractation ? '<br><span class="pill pill--retract">Rétractation le ' + esc(date(new Date(o.retractation.at).getTime())) + "</span>" + (o.retractation.items ? '<br><span class="muted">' + esc(o.retractation.items) + "</span>" : "") : "") + "</td>" +
             "<td>" + esc(o.name) + "<br><a href=\"mailto:" + esc(o.email) + "\">" + esc(o.email) + "</a>" + (o.phone ? "<br>" + esc(o.phone) : "") + "</td>" +
             "<td>" + esc(o.address) + "</td>" +
@@ -64,6 +87,16 @@
             }).join("") + "</ul></td>" +
             '<td class="num"><strong>' + euros(o.total) + "</strong>" + (o.shipping ? '<br><span class="muted">dont port ' + euros(o.shipping) + "</span>" : "") + "</td></tr>";
         }).join("") + "</tbody></table></div>";
+      $("#orders").querySelectorAll("[data-resend]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          b.disabled = true; b.textContent = "Envoi…";
+          api("/api/admin/resend", { method: "POST", body: JSON.stringify({ number: b.getAttribute("data-resend") }) }).then(function (r) {
+            b.disabled = false;
+            b.textContent = r.ok ? "Email envoyé" : "Réessayer";
+            if (!r.ok) b.insertAdjacentHTML("afterend", '<br><span class="form-msg--error">' + esc(r.error || "Échec de l'envoi.") + "</span>");
+          });
+        });
+      });
     });
   }
 

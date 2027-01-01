@@ -99,7 +99,14 @@ Le site envoie trois emails : la confirmation de commande au client (avec copie 
 | `MAIL_FROM` | facultatif : adresse d'expédition validée (par défaut `contact@veyliria.com`) |
 | `SHOP_EMAIL` | facultatif : adresse qui reçoit les copies (par défaut `MAIL_FROM`) |
 
-Sans `BREVO_API_KEY`, rien n'est envoyé et le site fonctionne normalement. L'email de commande part quand le client arrive sur la page de confirmation après le paiement ; activez aussi les reçus Stripe (Paramètres, Emails clients) en complément.
+Sans `BREVO_API_KEY`, rien n'est envoyé et le site fonctionne normalement. Dans /admin, un encart indique si les emails sont actifs, avec un bouton « Envoyer un email de test » qui affiche l'erreur de Brevo en cas de refus (souvent : expéditeur non validé). Chaque commande a un bouton « Envoyer / Renvoyer l'email ».
+
+L'email de commande part quand le client revient sur la page de confirmation. Pour qu'il parte même si le client ferme la page, ajoutez le webhook Stripe (facultatif) :
+
+1. Stripe, **Développeurs**, **Webhooks**, **Ajouter un endpoint** : URL `https://<votre site>/api/stripe/webhook`, événement `checkout.session.completed`.
+2. Copiez le secret de signature (`whsec_…`) dans la variable Railway `STRIPE_WEBHOOK_SECRET`.
+
+En mode test, Stripe n'envoie pas ses propres reçus : seul l'email du site (Brevo) part.
 
 ## Adresse du site (référencement)
 

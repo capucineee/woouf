@@ -8,6 +8,7 @@ import checkout from "./lib/checkout.mjs";
 import session from "./lib/session.mjs";
 import admin from "./lib/admin.mjs";
 import retractation from "./lib/retractation.mjs";
+import webhook from "./lib/webhook.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -24,7 +25,7 @@ const TYPES = {
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
 };
-const ROUTES = { "/api/checkout": checkout, "/api/session": session, "/api/retractation": retractation };
+const ROUTES = { "/api/checkout": checkout, "/api/session": session, "/api/retractation": retractation, "/api/stripe/webhook": webhook };
 
 // Seuls les pages à la racine et le dossier assets/ sont publics.
 function publicPath(urlPath) {
