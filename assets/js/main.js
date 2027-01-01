@@ -501,6 +501,8 @@
   function renderCheckout() {
     var el = $("#checkout");
     if (!el) return;
+    // Avec Stripe, la commande se fait depuis le panier : la page de simulation n'est plus utilisée.
+    if (CHECKOUT.mode === "stripe") { location.replace("panier.html"); return; }
     var cart = getCart().filter(function (l) { return findProduct(l.id); });
     if (!cart.length) {
       el.innerHTML = '<div class="stack" style="align-items:flex-start"><p class="lead">Votre panier est vide.</p><a class="btn" href="boutique.html">Découvrir la boutique</a></div>';
