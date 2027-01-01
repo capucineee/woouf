@@ -1,6 +1,6 @@
-# Wouf Voyage
+# Woouf Voyage
 
-Site vitrine et boutique de **Wouf Voyage** : des accessoires de voyage pour chiens (muselières panier adaptées à chaque forme de museau, sacs de transport, gourdes, kits), autour d'un message : le respect de l'animal et son bien-être.
+Site vitrine et boutique de **Woouf Voyage** : des accessoires de voyage pour chiens (muselières panier adaptées à chaque forme de museau, sacs de transport, gourdes, kits), autour d'un message : le respect de l'animal et son bien-être.
 
 Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** grâce à un petit serveur Node (`server.mjs`) qui sert les pages et le paiement Stripe. Il fonctionne aussi sur Netlify.
 
@@ -37,7 +37,7 @@ Le site est fait en HTML, CSS et JavaScript. Il est hébergé sur **Railway** gr
 - [ ] Brancher un envoi d'emails (confirmation de commande, accusé de rétractation par email).
 - [ ] Remplacer l'adresse `contact@veyliria.com` dans `assets/js/main.js`.
 - [ ] Brancher Stripe en mode test, puis en mode réel (voir « Paiement avec Stripe »).
-- [ ] Vérifier que la marque « Wouf Voyage » est disponible à l'INPI et acheter le nom de domaine.
+- [ ] Vérifier que la marque « Woouf Voyage » est disponible à l'INPI et acheter le nom de domaine.
 
 ## Paiement avec Stripe (mode test)
 

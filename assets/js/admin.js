@@ -1,4 +1,4 @@
-/* Espace d'administration Wouf Voyage */
+/* Espace d'administration Woouf Voyage */
 (function () {
   "use strict";
   function $(s) { return document.querySelector(s); }

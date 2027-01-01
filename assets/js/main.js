@@ -1,4 +1,4 @@
-/* Wouf Voyage — en-tête, pied de page, panier et pages boutique. */
+/* Woouf Voyage — en-tête, pied de page, panier et pages boutique. */
 (function () {
   "use strict";
 
@@ -134,7 +134,7 @@
       header.outerHTML =
         '<div class="topbar">Livraison offerte dès ' + SHIPPING.freeFrom + " € · Échange de taille gratuit · Retours 30 jours</div>" +
         '<header class="header"><div class="wrap header__inner">' +
-        '<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="Wouf Voyage, accueil" width="141" height="38"><span aria-hidden="true">VOYAGE</span></a>' +
+        '<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="Woouf Voyage, accueil" width="141" height="38"><span aria-hidden="true">VOYAGE</span></a>' +
         '<div class="header__actions">' + cartLink("cart-link--mobile") +
         '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + G + '" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>' +
         '<nav class="nav" id="main-nav" aria-label="Navigation principale">' + nav + cartLink() + "</nav>" +
@@ -151,11 +151,11 @@
     if (footer) {
       footer.outerHTML =
         '<footer class="footer"><div class="wrap footer__inner">' +
-        '<div class="footer__col footer__col--brand"><img src="assets/img/logo.svg" alt="Wouf Voyage" width="140" height="38" style="filter: brightness(0) invert(0.95)"><p>Des accessoires de voyage pensés pour le bien-être de votre chien.</p></div>' +
+        '<div class="footer__col footer__col--brand"><img src="assets/img/logo.svg" alt="Woouf Voyage" width="140" height="38" style="filter: brightness(0) invert(0.95)"><p>Des accessoires de voyage pensés pour le bien-être de votre chien.</p></div>' +
         '<div class="footer__col"><strong>Boutique</strong><a href="boutique.html?cat=museliere">Muselières</a><a href="boutique.html?cat=accessoire">Boire et manger</a><a href="boutique.html?cat=voiture">Voiture</a><a href="boutique.html?cat=kit">Kits</a></div>' +
         '<div class="footer__col"><strong>Aide</strong><a href="guide-des-tailles.html">Guide des tailles</a><a href="livraison-retours.html">Livraison et retours</a><a href="guides.html">Guides de voyage</a><a href="blog.html">Blog</a><a href="mailto:contact@veyliria.com">Contact</a></div>' +
         '<div class="footer__col"><strong>La marque</strong><a href="engagements.html">Nos engagements</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#cgv">CGV</a><a href="mentions-legales.html#donnees">Données personnelles</a><a href="retractation.html">Renoncer au contrat ici</a></div>' +
-        '</div><div class="wrap footer__legal"><span>© ' + new Date().getFullYear() + ' Wouf Voyage</span><a class="footer__credit" href="https://veyliria.com/studio/" target="_blank" rel="noopener">Site réalisé par <img src="assets/img/veyliria.svg" alt="" width="20" height="20"><strong>Veyliria</strong></a></div></footer>';
+        '</div><div class="wrap footer__legal"><span>© ' + new Date().getFullYear() + ' Woouf Voyage</span><a class="footer__credit" href="https://veyliria.com/studio/" target="_blank" rel="noopener">Site réalisé par <img src="assets/img/veyliria.svg" alt="" width="20" height="20"><strong>Veyliria</strong></a></div></footer>';
     }
     updateCount();
   }
@@ -263,7 +263,7 @@
       el.innerHTML = '<div class="stack"><h1>Produit introuvable</h1><p class="muted">Ce produit n\'existe pas ou n\'est plus disponible.</p><p><a class="btn" href="boutique.html">Retour à la boutique</a></p></div>';
       return;
     }
-    document.title = p.name + " — Wouf Voyage";
+    document.title = p.name + " — Woouf Voyage";
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && p.short) metaDesc.setAttribute("content", p.short);
     // Données structurées pour Google (prix, disponibilité).
@@ -272,7 +272,7 @@
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description || p.short || "",
       image: (p.images || [p.image]).filter(Boolean).map(function (src) { return new URL(src, location.href).href; }),
-      brand: { "@type": "Brand", name: "Wouf Voyage" }, sku: p.id,
+      brand: { "@type": "Brand", name: "Woouf Voyage" }, sku: p.id,
       offers: { "@type": "Offer", priceCurrency: "EUR", price: p.price.toFixed(2), availability: "https://schema.org/InStock", url: location.href }
     });
     document.head.appendChild(ld);

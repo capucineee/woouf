@@ -1,4 +1,4 @@
-/* Catalogue Wouf Voyage.
+/* Catalogue Woouf Voyage.
    Source : wouf-voyage-sourcing-aliexpress.xlsx (prix de vente conseillés).
    Pour ajouter ou modifier un produit, il suffit d'éditer ce tableau.
    - id : identifiant unique (utilisé dans l'adresse produit.html?id=...)
