@@ -97,7 +97,7 @@ Le site envoie trois emails : la confirmation de commande au client (avec copie 
 |---|---|
 | `BREVO_API_KEY` | la clé API Brevo (`xkeysib-…`) |
 | `MAIL_FROM` | facultatif : adresse d'expédition validée (par défaut `contact@veyliria.com`) |
-| `SHOP_EMAIL` | facultatif : adresse qui reçoit les copies (par défaut `MAIL_FROM`) |
+| `SHOP_EMAIL` ou `ORDER_EMAIL` | facultatif : adresse qui reçoit les copies des commandes et rétractations (par défaut `MAIL_FROM`) |
 
 Sans `BREVO_API_KEY`, rien n'est envoyé et le site fonctionne normalement. Dans /admin, un encart indique si les emails sont actifs, avec un bouton « Envoyer un email de test » qui affiche l'erreur de Brevo en cas de refus (souvent : expéditeur non validé). Chaque commande a un bouton « Envoyer / Renvoyer l'email ».
 
